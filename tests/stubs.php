@@ -107,6 +107,12 @@ namespace {
 	function home_url( string $path = '' ): string {
 		return 'https://example.edu' . $path;
 	}
+	function plugins_url( string $path, string $plugin ): string {
+		return 'https://example.edu/wp-content/plugins/nova-elements/' . ltrim( $path, '/' );
+	}
+	function add_filter(): bool {
+		return true;
+	}
 	function admin_url( string $path = '' ): string {
 		return 'https://example.edu/wp-admin/' . $path;
 	}

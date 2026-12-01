@@ -17,7 +17,8 @@
       "@php tests/marketing.php",
       "@php tests/typography.php",
       "@php tests/navigation.php",
-      "@php tests/institutional.php"
+      "@php tests/institutional.php",
+      "@php tests/editor.php"
     ]
   }
 }

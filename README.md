@@ -27,6 +27,11 @@ Add a real widget definition in `WidgetRegistry` with a stable ID matching Eleme
 
 The **Visual Style Picker** is on the Style tab. **Site default** follows the layout selected in Nova Elements → Settings. The theme in Nova Elements → Global Styles supplies colors, typography, spacing, component styling, and motion. Widgets are enabled on first installation. Disabling one stops registration and suppresses its rendering on existing pages. Nova clears Elementor's generated files and data on widget enablement changes. Purge any external full-page cache after changing widget availability or styles. Deactivation preserves site settings. Uninstall preserves them too unless **Delete plugin data on uninstall** is enabled. Posts, pages, and Elementor content are never removed.
 
+## Editor additions
+
+- **NE badge.** `assets/scss/editor.scss` loads only in the Elementor editor. It badges each panel tile whose `data-library-element-type` starts with `ne-`, so Nova widgets stand out in the panel and in search results.
+- **Bootstrap Icons.** `Core/IconLibraries` adds a Bootstrap Icons tab, keyed `nova-bootstrap-icons`, to Elementor's icon picker for every widget. Values are saved as `bi bi-<name>`. Elementor loads `assets/vendor/bootstrap-icons/bootstrap-icons.min.css` only on pages that use the library. The bundled copy comes from the exact `bootstrap-icons` dev dependency. To update it, change the version in `package.json` and `IconLibraries::BOOTSTRAP_VERSION`, then run `npm ci` and `npm run vendor:icons`. Bootstrap Icons is MIT-licensed, and its license ships in the vendor folder.
+
 ## Developer hooks
 
 | Hook | Type | Use |

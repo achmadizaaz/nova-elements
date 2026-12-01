@@ -26,6 +26,13 @@ final class Plugin {
 			( new TemplateLibraryPage( $file, $templates, new TemplateImporter( $templates, $widgets ) ) )->register();
 		}
 		add_filter( 'elementor/finder/categories', array( TemplateLibraryPage::class, 'finder' ) );
+		( new IconLibraries( $file ) )->register();
+		add_action(
+			'elementor/editor/after_enqueue_styles',
+			static function () use ( $file ): void {
+				wp_enqueue_style( 'nova-elements-editor', plugins_url( 'assets/css/editor.min.css', $file ), array(), self::VERSION );
+			}
+		);
 
 		// Install public integration hooks early, independent of plugin load order.
 		add_action( 'elementor/elements/categories_registered', array( $widgets, 'register_category' ) );

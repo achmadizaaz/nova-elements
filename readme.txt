@@ -24,6 +24,8 @@ Every widget offers five layouts in a visual Elementor picker.
 
 Global Styles manages site-wide themes and design tokens. An optional bridge follows the Nova University theme colors. The Widget Manager turns widgets off, and a disabled widget loads no CSS or JavaScript. Pages load only the stylesheets and scripts of the widgets they use.
 
+Bootstrap Icons is added to Elementor's icon picker for every widget. In the Elementor panel, an NE badge marks the Nova widgets.
+
 Developers can extend rendering with the `nova_elements_widget_settings`, `nova_elements_before_widget_render`, `nova_elements_after_widget_render`, and `nova_elements_query_args` hooks.
 
 Elementor 3.20 or later is required. Elementor Pro is optional. Deleting the plugin keeps Nova Elements settings unless "Delete plugin data on uninstall" is enabled in Settings. Posts, pages, and Elementor content are never removed.
@@ -35,11 +37,16 @@ Elementor 3.20 or later is required. Elementor Pro is optional. Deleting the plu
 3. Install and activate Elementor, then activate Nova Elements.
 4. Open Nova Elements in wp-admin to choose widgets and styles. In the Elementor panel, the widgets are under Nova Elements.
 
+== Credits ==
+
+Bootstrap Icons 1.13.2, Copyright 2019-2024 The Bootstrap Authors, MIT License. See assets/vendor/bootstrap-icons/LICENSE.
+
 == Changelog ==
 
 = 1.0.0 =
 * Add 32 widgets across Business & Marketing, Content & Typography, Layout & Navigation, and Education & Institutional, each with five layouts.
 * Add developer hooks, an opt-in uninstall cleanup, and Elementor Pro status.
+* Add Bootstrap Icons to the Elementor icon picker, and an NE badge on Nova widgets in the panel.
 * Show every row in card and interactive list widgets.
 * See CHANGELOG.md for details.
 

@@ -17,6 +17,8 @@ All notable changes to Nova Elements. The project follows [semantic versioning](
   - `nova_elements_query_args` filters post queries. Post type and pagination are fixed, and results stay public.
 - **Delete plugin data on uninstall** setting, off by default. When enabled, uninstall removes only Nova Elements options. Content and Elementor documents are never removed.
 - Elementor Pro status in Integrations and System Status.
+- **Bootstrap Icons 1.13.2** in Elementor's icon picker, for every widget with an icon control, Nova or not. The library key is `nova-bootstrap-icons`. Elementor loads its stylesheet only on pages that use one of these icons. Bootstrap Icons is MIT-licensed, and `npm run vendor:icons` refreshes the bundled copy.
+- An **NE** badge on every Nova widget in the Elementor panel and its search results.
 - Editor-only notices for widgets with nothing to show, such as a menu that has not been chosen or an expired announcement.
 
 ### Changed
