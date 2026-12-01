@@ -78,13 +78,57 @@ Still open:
 - Template library allowlisting for the new widgets.
 - Manual screen-reader checks, Safari and Firefox, physical touch devices, Elementor Pro, and the minimum platform versions.
 
+## Done in STEP 4: Batch A, Content & Typography (unreleased)
+
+The batch adds nine widgets to the existing **Content & Typography** category:
+
+- `ne-animated-heading`
+- `ne-gradient-heading`
+- `ne-dual-color-heading`
+- `ne-text-highlight`
+- `ne-text-marquee`
+- `ne-advanced-text-block`
+- `ne-drop-cap`
+- `ne-blockquote`
+- `ne-icon-list`
+
+Each widget has the five standard presets and a captured WebP thumbnail. There are 45 thumbnails, 158 KB in total.
+
+| Part | Design |
+| --- | --- |
+| Shared base | `Widgets/Base/ViewWidget` holds the view, template, link, line, and repeater helpers that Batch F introduced. `MarketingWidget` and `TypographyWidget` both extend it. |
+| Classes | `includes/Widgets/Typography/`. `HeadingPartsWidget` serves Gradient Heading, Dual Color Heading, and Text Highlight with one parts template. `TextBlockWidget` serves Advanced Text Block and Drop Cap. |
+| Assets | One conditional stylesheet, `typography.css` (26 KB). One 2.2 KB script, `typography.js`, loaded only by Animated Heading, Text Highlight, and Text Marquee. |
+| Animated Heading | Screen readers get one sentence with every word, and the rotating copy is hidden from them. All words share one grid cell, so the heading never shifts. By default the words play once and stop on the last word. Looping adds a pause button. Under reduced motion the first word stays. |
+| Text Highlight | Six hand-drawn SVG marks with normalized path lengths and non-scaling strokes, plus a CSS highlighter. The mark is complete without scripts and is drawn when the heading becomes visible. |
+| Text Marquee | A labelled list carries the content, and the moving copy is hidden from assistive technology. The loop is CSS only. It pauses on hover, on focus, or with the pause button. It follows RTL direction. Under reduced motion it becomes a static wrapped row. |
+| Rich text | Advanced Text Block and Drop Cap pass content through `wp_kses_post()`. Columns fall back to one in narrow containers. The creative Drop Cap uses a text-shadow offset because `::first-letter` ignores text strokes. |
+| Blockquote | A `figure` containing a `blockquote` with a `cite` URL when the source link is safe, and a `figcaption` for the attribution. The Elementor placeholder image is ignored. |
+| Tests | `tests/stubs.php` now holds the shared WordPress and Elementor stand-ins. `tests/typography.php` adds 30 render checks to `composer test`. |
+
+Verified on the same stack as Batch F:
+
+| Check | Result |
+| --- | --- |
+| Integration | The presets suite passed with 573 assertions. Every other suite, template import, and the STEP 2 check passed. |
+| Frontend | A fixture held 45 widgets. There were no JS exceptions and no page overflow at 1240 px or 390 px. The page loaded only the tokens and typography CSS and the typography script. |
+| Behavior | The rotator advanced and stopped on the last word. The looping pause button worked. The marquee pause button set `animation-play-state: paused`. The highlight mark waited, then drew. With reduced motion, the marquee had no animation and dropped its duplicate copy, and the rotator stayed idle. |
+| Editor | All nine widgets registered and all 45 rendered in the preview. A live change to the quote text and preset re-rendered. Picker thumbnails loaded as WebP. There were no exceptions. |
+
+Issues fixed during verification:
+
+- Text Highlight marks extended past the widget box and were clipped. The title now reserves room for them.
+- The creative drop cap was invisible.
+- The gradient preset centered drop-cap and icon-list text.
+- The marquee pause button covered the text.
+- The corporate quotation mark overlapped the quote on mobile.
+
 ## Catalogue status
 
-56 of the 80 widgets in `AGENTS.md` section 4 are registered. Sections B, C, D, E, and F are complete.
+65 of the 80 widgets in `AGENTS.md` section 4 are registered. Sections A, B, C, D, E, and F are complete.
 
 | Section | Missing |
 | --- | --- |
-| A. Content & Typography | Animated Heading, Gradient Heading, Dual Color Heading, Text Highlight, Text Marquee, Advanced Text Block, Drop Cap, Blockquote, Icon List |
 | G. Layout & Navigation | All 10. Advanced Divider, Search Box, and Advanced Container Elements largely duplicate native Elementor widgets and should be confirmed before building. |
 | H. Education & Institutional | All 10. Presentational items are generic: Achievement Showcase, Partner Logo Showcase, Admission CTA, Download / Document Card. Academic Program Card, Lecturer Profile, Campus News, Event Listing, Event Timeline, and Announcement Box need university content and belong with `nuc-*` in Core, or are covered by existing post widgets with Core's post types. |
 
@@ -92,8 +136,6 @@ Still open:
 
 | Step | Scope | Reason |
 | --- | --- | --- |
-| STEP 3 | Batch F: Business & Marketing | This batch covers what the Nova University homepage needs most: admission CTA, academic statistics, countdowns, and partner logos. Counter and Statistics Grid share one counter script. The script renders the final value in HTML and animates only when motion is allowed, so it causes no layout shift. Progress Bar, Circular Progress, and Skill Bar share one stylesheet. |
-| STEP 4 | Batch A: Content & Typography | Mostly CSS work on the Advanced Heading base. |
 | STEP 5 | Batch G: confirm the list, then Breadcrumbs, Content and Vertical Timeline, Steps, Table of Contents, Content Slider, Navigation Menu | |
 | STEP 6 | Batch H: generic institutional widgets only. The rest are agreed with Core. | |
 | STEP 7 | Security, performance, and compatibility audits; CHANGELOG; version 1.0.0 | |
@@ -103,14 +145,5 @@ Each batch follows the existing pattern in `docs/widget-development-progress.md`
 1. Register in `WidgetRegistry`.
 2. Add five meaningful presets with WebP thumbnails.
 3. Add a scoped SCSS file and readable JS, then rebuild.
-4. Add a `tests/wordpress-widgets.php` suite.
+4. Add standalone render checks under `tests/` and run the `tests/wordpress-widgets.php` presets suite.
 5. Verify in a browser and in the editor, then record the results.
-
-## Open verification for STEP 2
-
-`tests/smoke.php` passes, including new checks for the settings filter, uninstall opt-in, and option coverage. The following still need a disposable WordPress site:
-
-- `tests/wordpress-widgets.php`
-- the admin settings form
-- uninstall with the option on and off
-- the Pro status display

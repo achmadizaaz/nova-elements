@@ -14,7 +14,8 @@
   "scripts": {
     "test": [
       "@php tests/smoke.php",
-      "@php tests/marketing.php"
+      "@php tests/marketing.php",
+      "@php tests/typography.php"
     ]
   }
 }

@@ -3,6 +3,15 @@
 namespace NovaElements\Core;
 
 use NovaElements\Widgets\Heading\AdvancedHeadingWidget;
+use NovaElements\Widgets\Typography\AnimatedHeadingWidget;
+use NovaElements\Widgets\Typography\GradientHeadingWidget;
+use NovaElements\Widgets\Typography\DualColorHeadingWidget;
+use NovaElements\Widgets\Typography\TextHighlightWidget;
+use NovaElements\Widgets\Typography\TextMarqueeWidget;
+use NovaElements\Widgets\Typography\AdvancedTextBlockWidget;
+use NovaElements\Widgets\Typography\DropCapWidget;
+use NovaElements\Widgets\Typography\BlockquoteWidget;
+use NovaElements\Widgets\Typography\IconListWidget;
 use NovaElements\Widgets\Blog\BlogGridWidget;
 use NovaElements\Widgets\Blog\BlogListWidget;
 use NovaElements\Widgets\Blog\BlogMasonryWidget;
@@ -71,6 +80,90 @@ final class WidgetRegistry {
 				'category'    => 'typography',
 				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-advanced-heading' ) ),
 				'style'       => 'heading',
+				'woocommerce' => false,
+			),
+			'ne-animated-heading' => array(
+				'class'       => AnimatedHeadingWidget::class,
+				'title'       => __( 'Animated Heading', 'nova-elements' ),
+				'description' => __( 'Rotate a set of words inside a heading, with one sentence for screen readers and an optional pause button.', 'nova-elements' ),
+				'category'    => 'typography',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-animated-heading' ) ),
+				'style'       => 'typography',
+				'script'      => 'typography',
+				'woocommerce' => false,
+			),
+			'ne-gradient-heading' => array(
+				'class'       => GradientHeadingWidget::class,
+				'title'       => __( 'Gradient Heading', 'nova-elements' ),
+				'description' => __( 'Paint a heading with a two- or three-stop gradient and an optional slow color shift.', 'nova-elements' ),
+				'category'    => 'typography',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-gradient-heading' ) ),
+				'style'       => 'typography',
+				'woocommerce' => false,
+			),
+			'ne-dual-color-heading' => array(
+				'class'       => DualColorHeadingWidget::class,
+				'title'       => __( 'Dual Color Heading', 'nova-elements' ),
+				'description' => __( 'Split a heading into plain and accented parts with color, underline, band or outline treatments.', 'nova-elements' ),
+				'category'    => 'typography',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-dual-color-heading' ) ),
+				'style'       => 'typography',
+				'woocommerce' => false,
+			),
+			'ne-text-highlight' => array(
+				'class'       => TextHighlightWidget::class,
+				'title'       => __( 'Text Highlight', 'nova-elements' ),
+				'description' => __( 'Emphasize part of a heading with a hand-drawn underline, circle, strike or highlighter mark.', 'nova-elements' ),
+				'category'    => 'typography',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-text-highlight' ) ),
+				'style'       => 'typography',
+				'script'      => 'typography',
+				'woocommerce' => false,
+			),
+			'ne-text-marquee' => array(
+				'class'       => TextMarqueeWidget::class,
+				'title'       => __( 'Text Marquee', 'nova-elements' ),
+				'description' => __( 'Scroll a band of short phrases in a seamless loop with a pause button and a static fallback.', 'nova-elements' ),
+				'category'    => 'typography',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-text-marquee' ) ),
+				'style'       => 'typography',
+				'script'      => 'typography',
+				'woocommerce' => false,
+			),
+			'ne-advanced-text-block' => array(
+				'class'       => AdvancedTextBlockWidget::class,
+				'title'       => __( 'Advanced Text Block', 'nova-elements' ),
+				'description' => __( 'Set rich text with a lead paragraph, responsive columns and a readable line length.', 'nova-elements' ),
+				'category'    => 'typography',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-advanced-text-block' ) ),
+				'style'       => 'typography',
+				'woocommerce' => false,
+			),
+			'ne-drop-cap' => array(
+				'class'       => DropCapWidget::class,
+				'title'       => __( 'Drop Cap', 'nova-elements' ),
+				'description' => __( 'Open rich text with a decorated initial letter sized in lines.', 'nova-elements' ),
+				'category'    => 'typography',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-drop-cap' ) ),
+				'style'       => 'typography',
+				'woocommerce' => false,
+			),
+			'ne-blockquote' => array(
+				'class'       => BlockquoteWidget::class,
+				'title'       => __( 'Blockquote', 'nova-elements' ),
+				'description' => __( 'Present a quotation with a linked source, author, role and optional photo.', 'nova-elements' ),
+				'category'    => 'typography',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-blockquote' ) ),
+				'style'       => 'typography',
+				'woocommerce' => false,
+			),
+			'ne-icon-list' => array(
+				'class'       => IconListWidget::class,
+				'title'       => __( 'Icon List', 'nova-elements' ),
+				'description' => __( 'List items with icons, descriptions and optional links in stacked columns or one inline row.', 'nova-elements' ),
+				'category'    => 'typography',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-icon-list' ) ),
+				'style'       => 'typography',
 				'woocommerce' => false,
 			),
 			'ne-blog-grid' => array(
