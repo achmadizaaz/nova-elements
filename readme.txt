@@ -1,7 +1,7 @@
 === Nova Elements ===
 Requires at least: 6.5
 Requires PHP: 8.2
-Stable tag: 0.4.0
+Stable tag: 1.0.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -9,16 +9,39 @@ Design-focused Elementor widgets with scoped styles and a widget manager.
 
 == Description ==
 
-Nova Elements includes Advanced Heading, Blog Grid, Feature Card, Advanced Button, and Testimonials. Each widget offers five layouts in a visual Elementor picker. Global Styles manages site-wide themes and design tokens. The local Template Library previews three editable section designs and imports them to Elementor Site Templates. Elementor 3.20 or later is required. Deleting the plugin preserves Nova Elements settings.
+Nova Elements adds 78 Elementor widgets, grouped into eight categories:
+
+* Content & Typography
+* Blog & Posts
+* Cards & Content Blocks
+* Interactive Elements
+* Media & Gallery
+* Business & Marketing
+* Layout & Navigation
+* Education & Institutional
+
+Every widget offers five layouts in a visual Elementor picker.
+
+Global Styles manages site-wide themes and design tokens. An optional bridge follows the Nova University theme colors. The Widget Manager turns widgets off, and a disabled widget loads no CSS or JavaScript. Pages load only the stylesheets and scripts of the widgets they use.
+
+Developers can extend rendering with the `nova_elements_widget_settings`, `nova_elements_before_widget_render`, `nova_elements_after_widget_render`, and `nova_elements_query_args` hooks.
+
+Elementor 3.20 or later is required. Elementor Pro is optional. Deleting the plugin keeps Nova Elements settings unless "Delete plugin data on uninstall" is enabled in Settings. Posts, pages, and Elementor content are never removed.
 
 == Installation ==
 
 1. From source, run composer install --no-dev --optimize-autoloader. A built distribution includes the resulting vendor directory and production assets.
 2. Place the plugin folder in wp-content/plugins/nova-elements.
 3. Install and activate Elementor, then activate Nova Elements.
-4. Open Nova Elements in wp-admin. In the Elementor widget panel, look for Advanced Heading under Nova Elements.
+4. Open Nova Elements in wp-admin to choose widgets and styles. In the Elementor panel, the widgets are under Nova Elements.
 
 == Changelog ==
+
+= 1.0.0 =
+* Add 32 widgets across Business & Marketing, Content & Typography, Layout & Navigation, and Education & Institutional, each with five layouts.
+* Add developer hooks, an opt-in uninstall cleanup, and Elementor Pro status.
+* Show every row in card and interactive list widgets.
+* See CHANGELOG.md for details.
 
 = 0.4.0 =
 * Added a local template catalog, native Elementor import, and three reference designs.

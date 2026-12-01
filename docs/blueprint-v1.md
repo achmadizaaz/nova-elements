@@ -216,15 +216,49 @@ Verified on the same stack, with a real PDF in the Media Library:
 
 Issue fixed during verification: the editorial Program Card copy touched its side image.
 
+## Done in STEP 7: audits and the 1.0.0 release files (unreleased)
+
+### Security
+
+There is no PHPCS in the repository, so the audit was a targeted search of all PHP templates, classes, and JS sources.
+
+- **Output.** Every `echo` and `printf` escapes its value. Where it does not, it prints a literal string or carries a justified `phpcs:ignore`: `wp_nav_menu()` output, `wp_get_attachment_image()` markup, validated Elementor icon markup, or Elementor render attributes. Rich text goes through `wp_kses_post()`.
+- **Input.** The only request input is in the template importer and its notices. The importer checks a capability, an allowlisted ID format, and a nonce (`check_admin_referer`). The notices use sanitized, length-limited `$_GET` values. Settings use the Settings API with allowlisting sanitizers.
+- **Attack surface.** There are no REST routes, no AJAX handlers, no `$wpdb` queries, and no `eval`, `unserialize`, or shell calls.
+- **Front-end scripts.** No JS writes HTML: there is no `innerHTML`, `insertAdjacentHTML`, or `document.write`. Table of Contents labels use `textContent`, and IDs come from a slug function.
+- **Links.** All links go through `add_safe_link()` and `esc_url_raw()`, so `javascript:` URLs are dropped. Document Card accepts only real attachments or safe URLs.
+
+### Performance
+
+- Pages without Nova widgets load no Nova assets. Each widget declares only its batch stylesheet and, where needed, one script.
+- Gzipped sizes: the largest stylesheets are navigation (5.3 KB), marketing (5.3 KB), and typography (4.8 KB). Hero is 1.9 KB. Scripts are 0.3 to 2.4 KB, and seven widget families load none.
+- Building the widget registry takes about 3 ms per request.
+- Warm renders took 190 ms for 20 institutional widgets (32 queries) and 380 ms for 40 navigation widgets (21 queries). These times are inflated by the test setup. The plugin folder is a read-only Windows bind mount, where each file read takes about 10 ms, against 0.04 ms on the container volume, and opcache is off in CLI. Production installs with opcache do not pay this per-template cost.
+- Hero images load eagerly with `fetchpriority="high"`. Other images use WordPress lazy loading.
+
+### Compatibility
+
+- The code uses no PHP 8.3 features, such as typed class constants or `#[Override]`. Union types, `mixed`, and `str_contains` need PHP 8.0, within the 8.2 minimum.
+- Every WordPress function used exists in 6.5. The newest is `wp_get_word_count_type`, from 6.2. Every Elementor control type and hook used predates 3.20.
+- Frontend code targets current evergreen browsers. It uses container queries, `color-mix()`, `:dir()`, custom elements, and `@property`. Meter fills jump to their final value where `@property` is unsupported. Older engines ignore the RTL refinements that use `:dir()`.
+- **Not verified on a running site:** PHP 8.2, WordPress 6.5, and Elementor 3.20. Testing them needs Docker images and an Elementor 3.20 package that are not on this machine.
+
+### Release files
+
+- `CHANGELOG.md` was created with 1.0.0 and the history from `readme.txt`.
+- Version 1.0.0 is set in the plugin header, `Plugin::VERSION`, `package.json`, `package-lock.json`, and the `readme.txt` stable tag.
+- `readme.txt` and `README.md` describe the full catalogue, the developer hooks, and the opt-in uninstall cleanup.
+
 ## Catalogue status
 
 78 widgets are registered, including Hero Banner and a few that are not in the catalogue, such as Team and Advanced FAQ. Every catalogue section, A through H, is closed: each entry is either built or deliberately covered. Dropped as duplicates or Core-owned: Advanced Divider and Advanced Container Elements (native Elementor), and Partner Logo Showcase, Admission CTA, Lecturer Profile, Campus News Grid, Event Listing, and Event Timeline (existing widgets or Core).
 
 ## Next steps
 
-| Step | Scope | Reason |
-| --- | --- | --- |
-| STEP 7 | Security, performance, and compatibility audits; CHANGELOG; version 1.0.0 | |
+- Test the minimum platform versions on a disposable site.
+- Run manual screen-reader checks and test Safari, Firefox, and touch devices.
+- Allow the new widgets in the template library.
+- Tag and package `v1.0.0` from a clean checkout after these changes are committed.
 
 Each batch follows the existing pattern in `docs/widget-development-progress.md`:
 

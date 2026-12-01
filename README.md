@@ -1,13 +1,13 @@
 # Nova Elements
 
-Nova Elements is a WordPress plugin for Elementor. It ships Advanced Heading, Blog Grid, Feature Card, Advanced Button, and Testimonials with five visual layouts each, a widget manager, global design themes, and a [local template library](docs/phase-6.md). See [architecture](docs/architecture.md), the [reference widget guide](docs/reference-widgets.md), and the [design system and picker guide](docs/phase-5.md).
+Nova Elements is a WordPress plugin for Elementor. Version 1.0.0 has 78 widgets in eight categories, each with five visual layouts. It also has a widget manager, global design themes with an optional Nova University theme bridge, and a [local template library](docs/phase-6.md). See the [1.0 blueprint and verification record](docs/blueprint-v1.md), the [changelog](CHANGELOG.md), [architecture](docs/architecture.md), the [reference widget guide](docs/reference-widgets.md), and the [design system and picker guide](docs/phase-5.md).
 
 ## Setup
 
 1. Use WordPress 6.5+, PHP 8.2+, and Elementor 3.20+. These are the plugin's minimum gates. See the verification record for tested versions.
 2. Place this directory at `wp-content/plugins/nova-elements` in a disposable WordPress installation for development.
 3. From the plugin directory run `composer install --no-dev --optimize-autoloader`. The minified assets are in the source tree. To rebuild them, run `npm ci` followed by `npm run build`.
-4. Activate Elementor, then Nova Elements. Open the Nova Elements dashboard and insert Advanced Heading into an Elementor page.
+4. Activate Elementor, then Nova Elements. Open the Nova Elements dashboard, then add widgets from the Nova Elements category in the Elementor panel.
 
 For a distribution, include `nova-elements.php`, `uninstall.php`, `readme.txt`, `LICENSE`, `includes/`, `templates/`, `library/`, Composer's generated `vendor/`, and `assets/` with the sources and compiled files. Package them under one `nova-elements/` directory.
 
@@ -25,7 +25,18 @@ For a distribution, include `nova-elements.php`, `uninstall.php`, `readme.txt`, 
 
 Add a real widget definition in `WidgetRegistry` with a stable ID matching Elementor's `get_name()`. Declare asset handles in the widget and register them through the manager. Keep production assets synchronized with their sources. Changes to existing IDs or control keys require migration planning because Elementor stores them in documents.
 
-The **Visual Style Picker** is on the Style tab. **Site default** follows the layout selected in Nova Elements → Settings. The theme in Nova Elements → Global Styles supplies colors, typography, spacing, component styling, and motion. Widgets are enabled on first installation. Disabling one stops registration and suppresses its rendering on existing pages. Nova clears Elementor's generated files and data on widget enablement changes. Purge any external full-page cache after changing widget availability or styles. Deactivation and uninstall preserve site settings.
+The **Visual Style Picker** is on the Style tab. **Site default** follows the layout selected in Nova Elements → Settings. The theme in Nova Elements → Global Styles supplies colors, typography, spacing, component styling, and motion. Widgets are enabled on first installation. Disabling one stops registration and suppresses its rendering on existing pages. Nova clears Elementor's generated files and data on widget enablement changes. Purge any external full-page cache after changing widget availability or styles. Deactivation preserves site settings. Uninstall preserves them too unless **Delete plugin data on uninstall** is enabled. Posts, pages, and Elementor content are never removed.
+
+## Developer hooks
+
+| Hook | Type | Use |
+| --- | --- | --- |
+| `nova_elements_widget_settings` | Filter `( array $settings, Widget_Base $widget )` | Adjust settings before PHP rendering. Output is still escaped. Live editor previews of widgets with a JS template do not run it. |
+| `nova_elements_before_widget_render`, `nova_elements_after_widget_render` | Actions `( Widget_Base $widget, array $settings )` | Run code around every Nova widget on the frontend and in editor renders. |
+| `nova_elements_query_args` | Filter `( array $args, array $settings, ?WP_Post $context, ?WP_Term $archive )` | Change post widget queries. Post type and pagination stay as compiled, and results are limited to public posts. |
+| `nova_elements_queryable_meta`, `nova_elements_displayable_meta` | Filters | Allowlist meta keys for querying and display. |
+
+New widgets follow the existing families: extend `Widgets/Base/ViewWidget`, return a validated view array from `view()`, and escape everything in one template under `templates/widgets/`.
 
 ## Checks
 
