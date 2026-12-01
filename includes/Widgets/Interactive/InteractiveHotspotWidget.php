@@ -32,7 +32,7 @@ final class InteractiveHotspotWidget extends InteractiveWidget {
 		$this->add_control( 'markers', array(
 			'label' => __( 'Markers', 'nova-elements' ),
 			'type' => Controls_Manager::REPEATER,
-			'description' => __( 'Displays up to six markers. Horizontal position is measured from the left edge of the image.', 'nova-elements' ),
+			'description' => __( 'Displays every marker. Horizontal position is measured from the left edge of the image.', 'nova-elements' ),
 			'fields' => $repeater->get_controls(),
 			'title_field' => '{{ marker_label }}',
 			'default' => array(
@@ -65,9 +65,6 @@ final class InteractiveHotspotWidget extends InteractiveWidget {
 				'x' => $this->position( $row['marker_x'] ?? null ),
 				'y' => $this->position( $row['marker_y'] ?? null ),
 			);
-			if ( 6 === count( $markers ) ) {
-				break;
-			}
 		}
 		if ( '' === $image && ! $markers ) {
 			return;

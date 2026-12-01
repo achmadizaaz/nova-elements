@@ -134,7 +134,7 @@ abstract class CardWidget extends BaseWidget {
 		$points = array();
 		if ( in_array( $kind, array( 'service', 'pricing' ), true ) ) {
 			$lines = preg_split( '/\R/u', $this->text_value( $settings['service_points'] ?? null ) ) ?: array();
-			$points = array_slice( array_filter( array_map( 'trim', $lines ), static fn( string $line ): bool => '' !== $line ), 0, 6 );
+			$points = array_values( array_filter( array_map( 'trim', $lines ), static fn( string $line ): bool => '' !== $line ) );
 		}
 		$initials = '';
 		if ( in_array( $kind, array( 'profile', 'team' ), true ) && 'image' === $media && '' === $image && '' !== $title ) {

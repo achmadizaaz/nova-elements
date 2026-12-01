@@ -9,7 +9,6 @@ defined( 'ABSPATH' ) || exit;
 
 final class FeatureShowcaseWidget extends CardWidget {
 	protected const KIND = 'showcase';
-	public const MAX_FEATURES = 6;
 
 	public function get_name(): string {
 		return 'ne-feature-showcase';
@@ -48,8 +47,7 @@ final class FeatureShowcaseWidget extends CardWidget {
 			'showcase_features',
 			array(
 				'label' => __( 'Supporting features', 'nova-elements' ),
-				/* translators: %d: maximum number of features displayed. */
-				'description' => sprintf( __( 'Displays up to %d features in the order shown.', 'nova-elements' ), self::MAX_FEATURES ),
+				'description' => __( 'Displays features in the order shown.', 'nova-elements' ),
 				'type' => Controls_Manager::REPEATER,
 				'fields' => $repeater->get_controls(),
 				'title_field' => '{{ feature_title }}',
@@ -79,9 +77,6 @@ final class FeatureShowcaseWidget extends CardWidget {
 				continue;
 			}
 			$features[] = array( 'title' => $title, 'description' => $description );
-			if ( self::MAX_FEATURES === count( $features ) ) {
-				break;
-			}
 		}
 		return $features;
 	}

@@ -658,10 +658,10 @@ if ( 'cards' === ( $argv[2] ?? '' ) ) {
 		'eyebrow' => '', 'title' => '', 'description' => '', 'media_type' => 'none',
 		'link' => array( 'url' => 'javascript:alert(1)' ), 'showcase_features' => $features,
 	) );
-	nova_check( 6 === substr_count( $showcase, 'class="nova-feature__item"' )
+	nova_check( 7 === substr_count( $showcase, 'class="nova-feature__item"' )
 		&& str_contains( $showcase, '&lt;em&gt;First&lt;/em&gt;' )
 		&& strpos( $showcase, 'First' ) < strpos( $showcase, 'Feature 2' )
-		&& ! str_contains( $showcase, 'Feature 7' ) && ! str_contains( $showcase, '<a ' ), 'Feature Showcase preserves order, skips blanks, caps rows and escapes feature text' );
+		&& str_contains( $showcase, 'Feature 7' ) && ! str_contains( $showcase, '<a ' ), 'Feature Showcase preserves order, skips blanks, keeps every row and escapes feature text' );
 	nova_check( ! str_contains( nova_render_widget( 'ne-feature-showcase', array( 'showcase_features' => array() ) ), '<ul ' ), 'Feature Showcase omits an empty feature list' );
 	foreach ( array( 'ne-icon-box', 'ne-flip-card', 'ne-hover-card' ) as $widget ) {
 		foreach ( array( 'editorial', 'corporate', 'gradient', 'creative', 'dark' ) as $preset ) {
@@ -705,7 +705,7 @@ if ( 'cards' === ( $argv[2] ?? '' ) ) {
 	) );
 	nova_check( str_contains( $pricing, '>0</span>' ) && str_contains( $pricing, 'Previous price' )
 		&& str_contains( $pricing, '&lt;b&gt;20&lt;/b&gt;' ) && str_contains( $pricing, 'per year' ), 'Pricing preserves zero, announces the previous price and escapes content' );
-	nova_check( 6 === substr_count( $pricing, '<li>' ) && ! str_contains( $pricing, '<a ' ), 'Pricing caps features and rejects an unsafe action URL' );
+	nova_check( 7 === substr_count( $pricing, '<li>' ) && ! str_contains( $pricing, '<a ' ), 'Pricing keeps every feature and rejects an unsafe action URL' );
 	$box = nova_render_widget( 'ne-image-box', array(
 		'media_type' => 'image',
 		'feature_image' => array( 'url' => 'https://example.test/photo.webp' ),
@@ -750,8 +750,8 @@ Build
 Test
 Launch
 Extra", 'media_type' => 'none' ) );
-	nova_check( 6 === substr_count( $service, '<li>' ) && str_contains( $service, '<li>0</li>' ) && ! str_contains( $service, '<img' )
-		&& ! str_contains( $service, 'Extra' ), 'Service benefits keep source order, escape markup and render at most six entries' );
+	nova_check( 7 === substr_count( $service, '<li>' ) && str_contains( $service, '<li>0</li>' ) && ! str_contains( $service, '<img' )
+		&& str_contains( $service, 'Extra' ), 'Service benefits keep source order, escape markup and render every entry' );
 	$profile = nova_render_widget( 'ne-profile-card', array( 'media_type' => 'image', 'media_position' => 'end', 'title' => 'Mara Tan' ) );
 	nova_check( str_contains( $profile, 'nova-feature--media-end' ) && str_contains( $profile, '>MT</div>' ), 'Profile initials honor the media position setting' );
 	$posts = array();

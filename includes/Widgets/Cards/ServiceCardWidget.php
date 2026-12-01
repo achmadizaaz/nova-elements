@@ -42,7 +42,7 @@ final class ServiceCardWidget extends CardWidget {
 		$this->add_control( 'service_points', array(
 			'label' => __( 'Service benefits', 'nova-elements' ),
 			'type' => Controls_Manager::TEXTAREA,
-			'description' => __( 'Enter up to six benefits, one per line.', 'nova-elements' ),
+			'description' => __( 'Enter one benefit per line.', 'nova-elements' ),
 			'default' => implode( "\n", array( __( 'Visual identity', 'nova-elements' ), __( 'Responsive website', 'nova-elements' ), __( 'Launch handoff', 'nova-elements' ) ) ),
 		) );
 	}

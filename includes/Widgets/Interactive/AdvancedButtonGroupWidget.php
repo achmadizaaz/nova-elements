@@ -31,7 +31,7 @@ final class AdvancedButtonGroupWidget extends InteractiveWidget {
 		$repeater->add_control( 'button_link', array( 'label' => __( 'Link', 'nova-elements' ), 'type' => Controls_Manager::URL, 'options' => array( 'url', 'is_external', 'nofollow' ), 'dynamic' => array( 'active' => true ) ) );
 		$this->add_control( 'group_items', array(
 			'label' => __( 'Actions', 'nova-elements' ),
-			'description' => __( 'Displays up to six actions with a valid link.', 'nova-elements' ),
+			'description' => __( 'Displays every action with a valid link.', 'nova-elements' ),
 			'type' => Controls_Manager::REPEATER,
 			'fields' => $repeater->get_controls(),
 			'title_field' => '{{ button_label }}',
@@ -61,7 +61,6 @@ final class AdvancedButtonGroupWidget extends InteractiveWidget {
 			if ( '' !== $text && $this->add_safe_link( $key, $row['button_link'] ?? null ) ) {
 				$links[ $key ] = $text;
 			}
-			if ( 6 === count( $links ) ) { break; }
 		}
 		if ( ! $links ) {
 			if ( is_user_logged_in() && current_user_can( 'edit_posts' ) && \Elementor\Plugin::instance()->editor->is_edit_mode() ) {

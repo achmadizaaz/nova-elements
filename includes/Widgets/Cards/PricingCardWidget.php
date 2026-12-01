@@ -49,7 +49,7 @@ final class PricingCardWidget extends CardWidget {
 		$this->add_control( 'service_points', array(
 			'label' => __( 'Included features', 'nova-elements' ),
 			'type' => Controls_Manager::TEXTAREA,
-			'description' => __( 'Enter up to six features, one per line.', 'nova-elements' ),
+			'description' => __( 'Enter one feature per line.', 'nova-elements' ),
 			'default' => __( "Unlimited projects\nFive team seats\nPriority support", 'nova-elements' ),
 		) );
 	}

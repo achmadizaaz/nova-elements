@@ -255,7 +255,7 @@ All ten planned widgets are implemented. Public rendering, interactive editing, 
 | Hover Card | Implemented |
 | Feature Showcase | Implemented |
 
-These cards share the existing Feature Card content and style controls, including optional icon or image media, heading level, description, and CTA. Set the media position to Preset default, Above, Leading, or Trailing. Side-by-side layouts stack on narrow cards. Info Card adds a note. Service Card accepts up to six benefits, one per line. Profile Card supports manually entered information and a public WordPress post as its source. In post mode it reads the title, excerpt, featured image, and permalink. It skips unpublished and password-protected references. Select a suitable reference ID on the destination site when moving a post-sourced profile between sites. Manual profiles with an empty image show decorative initials.
+These cards share the existing Feature Card content and style controls, including optional icon or image media, heading level, description, and CTA. Set the media position to Preset default, Above, Leading, or Trailing. Side-by-side layouts stack on narrow cards. Info Card adds a note. Service Card accepts any number of benefits, one per line. Profile Card supports manually entered information and a public WordPress post as its source. In post mode it reads the title, excerpt, featured image, and permalink. It skips unpublished and password-protected references. Select a suitable reference ID on the destination site when moving a post-sourced profile between sites. Manual profiles with an empty image show decorative initials.
 
 | Preset | Info Card | Service Card | Profile Card |
 | --- | --- | --- | --- |
@@ -291,7 +291,7 @@ Manual screen-reader checks, other browser engines, and the minimum supported Wo
 The three widgets reuse the Feature Card renderer and controls for headings, responsive spacing, typography, colors, image or icon media, safe action links, and media position. Text, images, and links support Elementor Dynamic Tags where enabled by the installed Elementor edition.
 
 - **Team Member Card** adds a role and department. A missing portrait falls back to decorative initials. The contact action can use an email or page link.
-- **Pricing Card** accepts a current price, optional previous price, billing period, and up to six included features. Prices are display text to support local formats and labels such as Free. The previous and current prices have distinct accessible labels when both appear.
+- **Pricing Card** accepts a current price, optional previous price, billing period, and any number of included features. Prices are display text to support local formats and labels such as Free. The previous and current prices have distinct accessible labels when both appear.
 - **Image Box** pairs a responsive WordPress image with an optional caption in a figure. It preserves the attachment's alternative text and keeps the action link separate from the image.
 
 | Preset | Team Member Card | Pricing Card | Image Box |
@@ -354,7 +354,7 @@ Manual screen-reader checks, other browser engines, physical touch devices, Elem
 
 ## Batch 8B iteration 4 — Feature Showcase
 
-Feature Showcase presents a lead feature with a configurable heading, description, image or icon, and action. Its Supporting features repeater displays up to six nonempty rows in the editor's order. Each row has a title and description. The widget uses a semantic list and keeps the CTA as a separate link. The shared card controls provide responsive alignment, spacing, typography, focus and hover styling, and media positions above, leading, and trailing. Elementor Dynamic Tags are available on applicable text, image, and link controls when the installed edition provides them.
+Feature Showcase presents a lead feature with a configurable heading, description, image or icon, and action. Its Supporting features repeater displays every nonempty row in the editor's order. Each row has a title and description. The widget uses a semantic list and keeps the CTA as a separate link. The shared card controls provide responsive alignment, spacing, typography, focus and hover styling, and media positions above, leading, and trailing. Elementor Dynamic Tags are available on applicable text, image, and link controls when the installed edition provides them.
 
 | Preset | Composition |
 | --- | --- |
@@ -455,7 +455,7 @@ Manual screen-reader checks, physical touch devices, other browser engines, Elem
 
 - **Tooltip** reveals a short explanation on pointer hover or focus. A click or tap pins it, a second activation dismisses it, and Escape dismisses it from the keyboard. The trigger references the text with `aria-describedby`. The text remains inline if the script is unavailable. [WAI-ARIA tooltip guidance](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/)
 - **Content Toggle** presents two editable rich-text states. It shares tab navigation and orientation with Advanced Tabs and lets editors choose the initial state. Both states are readable without the script.
-- **Interactive Hotspot** overlays up to six named markers on a responsive image. Each button controls a description and reports whether it is expanded. Marker coordinates are measured from the physical left and top edges. Descriptions remain in the document without the script. Bundled images use the existing feature-image binding.
+- **Interactive Hotspot** overlays any number of named markers on a responsive image. Each button controls a description and reports whether it is expanded. Marker coordinates are measured from the physical left and top edges. Descriptions remain in the document without the script. Bundled images use the existing feature-image binding.
 
 | Preset | Tooltip | Content Toggle | Interactive Hotspot |
 | --- | --- | --- | --- |
@@ -469,7 +469,7 @@ Manual screen-reader checks, physical touch devices, other browser engines, Elem
 
 - **Image Comparison** has two image controls, configurable labels, and a starting percentage. A native range reveals the after image from the left. Both figures remain available when the script is unavailable. A single selected image renders by itself. [HTML range input](https://html.spec.whatwg.org/multipage/input.html#range-state-(type=range))
 - **Off-Canvas Content** opens a dialog at the leading or trailing edge and shares the modal's focus containment, Escape, and focus restoration. It accepts an optional action link and shows its content inline when dialog enhancement is unavailable.
-- **Advanced Button Group** displays up to six safe, independent links in the editor's order. It has a configurable accessible group label and needs only CSS.
+- **Advanced Button Group** displays any number of safe, independent links in the editor's order. It has a configurable accessible group label and needs only CSS.
 
 | Preset | Image Comparison | Off-Canvas Content | Advanced Button Group |
 | --- | --- | --- | --- |
