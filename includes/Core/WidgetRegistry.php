@@ -48,6 +48,16 @@ use NovaElements\Widgets\Cards\HoverCardWidget;
 use NovaElements\Widgets\Buttons\AdvancedButtonWidget;
 use NovaElements\Widgets\Testimonials\TestimonialsWidget;
 use NovaElements\Widgets\Team\TeamWidget;
+use NovaElements\Widgets\Marketing\CallToActionWidget;
+use NovaElements\Widgets\Marketing\PricingTableWidget;
+use NovaElements\Widgets\Marketing\PricingComparisonWidget;
+use NovaElements\Widgets\Marketing\CountdownTimerWidget;
+use NovaElements\Widgets\Marketing\ProgressBarWidget;
+use NovaElements\Widgets\Marketing\CircularProgressWidget;
+use NovaElements\Widgets\Marketing\CounterWidget;
+use NovaElements\Widgets\Marketing\SkillBarWidget;
+use NovaElements\Widgets\Marketing\StatisticsGridWidget;
+use NovaElements\Widgets\Marketing\ClientLogoGridWidget;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -508,6 +518,102 @@ final class WidgetRegistry {
 				'style'       => 'testimonials',
 				'woocommerce' => false,
 			),
+			'ne-call-to-action' => array(
+				'class'       => CallToActionWidget::class,
+				'title'       => __( 'Call to Action', 'nova-elements' ),
+				'description' => __( 'Invite visitors to act with a headline, two buttons, a badge, and optional image or icon.', 'nova-elements' ),
+				'category'    => 'marketing',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-call-to-action' ) ),
+				'style'       => 'marketing',
+				'woocommerce' => false,
+			),
+			'ne-pricing-table' => array(
+				'class'       => PricingTableWidget::class,
+				'title'       => __( 'Pricing Table', 'nova-elements' ),
+				'description' => __( 'Compare up to four plans or fee options as cards with features and a highlighted plan.', 'nova-elements' ),
+				'category'    => 'marketing',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-pricing-table' ) ),
+				'style'       => 'marketing',
+				'woocommerce' => false,
+			),
+			'ne-pricing-comparison' => array(
+				'class'       => PricingComparisonWidget::class,
+				'title'       => __( 'Pricing Comparison', 'nova-elements' ),
+				'description' => __( 'Compare plans feature by feature in an accessible table that scrolls on narrow screens.', 'nova-elements' ),
+				'category'    => 'marketing',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-pricing-comparison' ) ),
+				'style'       => 'marketing',
+				'woocommerce' => false,
+			),
+			'ne-countdown-timer' => array(
+				'class'       => CountdownTimerWidget::class,
+				'title'       => __( 'Countdown Timer', 'nova-elements' ),
+				'description' => __( 'Count down to a deadline in the site time zone and show a message when it ends.', 'nova-elements' ),
+				'category'    => 'marketing',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-countdown-timer' ) ),
+				'style'       => 'marketing',
+				'script'      => 'marketing',
+				'woocommerce' => false,
+			),
+			'ne-progress-bar' => array(
+				'class'       => ProgressBarWidget::class,
+				'title'       => __( 'Progress Bar', 'nova-elements' ),
+				'description' => __( 'Show progress toward one goal as a labelled bar.', 'nova-elements' ),
+				'category'    => 'marketing',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-progress-bar' ) ),
+				'style'       => 'marketing',
+				'script'      => 'marketing',
+				'woocommerce' => false,
+			),
+			'ne-circular-progress' => array(
+				'class'       => CircularProgressWidget::class,
+				'title'       => __( 'Circular Progress', 'nova-elements' ),
+				'description' => __( 'Show percentages as labelled rings in a responsive grid.', 'nova-elements' ),
+				'category'    => 'marketing',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-circular-progress' ) ),
+				'style'       => 'marketing',
+				'script'      => 'marketing',
+				'woocommerce' => false,
+			),
+			'ne-counter' => array(
+				'class'       => CounterWidget::class,
+				'title'       => __( 'Counter', 'nova-elements' ),
+				'description' => __( 'Highlight one figure with a prefix, suffix and label that counts up when visible.', 'nova-elements' ),
+				'category'    => 'marketing',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-counter' ) ),
+				'style'       => 'marketing',
+				'script'      => 'marketing',
+				'woocommerce' => false,
+			),
+			'ne-skill-bar' => array(
+				'class'       => SkillBarWidget::class,
+				'title'       => __( 'Skill Bar', 'nova-elements' ),
+				'description' => __( 'List skills or ratings as labelled percentage bars.', 'nova-elements' ),
+				'category'    => 'marketing',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-skill-bar' ) ),
+				'style'       => 'marketing',
+				'script'      => 'marketing',
+				'woocommerce' => false,
+			),
+			'ne-statistics-grid' => array(
+				'class'       => StatisticsGridWidget::class,
+				'title'       => __( 'Statistics Grid', 'nova-elements' ),
+				'description' => __( 'Present key figures in a responsive grid that counts up when visible.', 'nova-elements' ),
+				'category'    => 'marketing',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-statistics-grid' ) ),
+				'style'       => 'marketing',
+				'script'      => 'marketing',
+				'woocommerce' => false,
+			),
+			'ne-client-logo-grid' => array(
+				'class'       => ClientLogoGridWidget::class,
+				'title'       => __( 'Client Logo Grid', 'nova-elements' ),
+				'description' => __( 'Display partner, client or accreditation logos in a responsive grid.', 'nova-elements' ),
+				'category'    => 'marketing',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-client-logo-grid' ) ),
+				'style'       => 'marketing',
+				'woocommerce' => false,
+			),
 		);
 	}
 
@@ -518,6 +624,7 @@ final class WidgetRegistry {
 			'cards' => __( 'Cards & Content Blocks', 'nova-elements' ),
 			'interactive' => __( 'Interactive Elements', 'nova-elements' ),
 			'media' => __( 'Media & Gallery', 'nova-elements' ),
+			'marketing' => __( 'Business & Marketing', 'nova-elements' ),
 		);
 	}
 }
