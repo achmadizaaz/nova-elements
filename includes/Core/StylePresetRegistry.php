@@ -518,6 +518,13 @@ final class StylePresetRegistry {
 				__( 'Oversized title over the image foot.', 'nova-elements' ),
 				__( 'Light copy over a dark scrim.', 'nova-elements' ),
 			),
+			'ne-hero-banner' => array(
+				__( 'Serif headline beside the image under a fine rule.', 'nova-elements' ),
+				__( 'Image beside copy on a tinted panel with an accent base.', 'nova-elements' ),
+				__( 'Centered copy over a gradient-tinted image.', 'nova-elements' ),
+				__( 'Oversized headline at the foot of a full-bleed image.', 'nova-elements' ),
+				__( 'Light copy over a dark scrim fading into the image.', 'nova-elements' ),
+			),
 			default => array(),
 		};
 		$result = array();

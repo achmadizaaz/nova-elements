@@ -65,6 +65,7 @@ use NovaElements\Widgets\Navigation\NavigationMenuWidget;
 use NovaElements\Widgets\Navigation\SearchBoxWidget;
 use NovaElements\Widgets\Navigation\TableOfContentsWidget;
 use NovaElements\Widgets\Navigation\ContentSliderWidget;
+use NovaElements\Widgets\Marketing\HeroBannerWidget;
 use NovaElements\Widgets\Marketing\CallToActionWidget;
 use NovaElements\Widgets\Marketing\PricingTableWidget;
 use NovaElements\Widgets\Marketing\PricingComparisonWidget;
@@ -692,6 +693,15 @@ final class WidgetRegistry {
 				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-content-slider' ) ),
 				'style'       => 'navigation',
 				'script'      => 'navigation',
+				'woocommerce' => false,
+			),
+			'ne-hero-banner' => array(
+				'class'       => HeroBannerWidget::class,
+				'title'       => __( 'Hero Banner', 'nova-elements' ),
+				'description' => __( 'Open a page with a headline, two buttons, short highlights and an image behind or beside the text.', 'nova-elements' ),
+				'category'    => 'marketing',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-hero-banner' ) ),
+				'style'       => 'hero',
 				'woocommerce' => false,
 			),
 			'ne-call-to-action' => array(

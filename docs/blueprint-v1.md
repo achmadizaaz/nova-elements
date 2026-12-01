@@ -168,6 +168,17 @@ Issues fixed during verification:
 - The dark slider controls sat on the page surface in dark colors.
 - The eyebrow and scrim in the creative slider were too weak over photos.
 
+## Added outside the catalogue: Hero Banner (unreleased)
+
+`ne-hero-banner` was added to Business & Marketing at the site owner's request. It is not in the `AGENTS.md` catalogue. It has five presets and captured thumbnails. The request also asked for an image slider, but Image Carousel and Content Slider already cover that, so none was added.
+
+| Part | Design |
+| --- | --- |
+| Content | Eyebrow, title (`h1` by default), description, two buttons, and up to four short highlights. The section is labelled by its title. Unsafe button links are dropped. |
+| Image | A real `<img>` loaded eagerly with `fetchpriority="high"`, because it is usually the largest paint. It can sit behind the text with an adjustable overlay, beside the text, or be hidden. Preset default: beside the text for editorial and corporate, behind it for gradient, creative, and dark. A background image is decorative unless a description is given. The Elementor placeholder is ignored. |
+| Assets | A separate 7.7 KB stylesheet, `hero.css`, and no script. The hero is its own size container, so its grid sits on an inner element. Side images stack above the copy in narrow containers. |
+| Tests | Six render checks in `tests/marketing.php`. Verified at 1240 px and 390 px, in the presets suite, and in the editor. |
+
 ## Catalogue status
 
 73 of the 80 widgets in `AGENTS.md` section 4 are registered. Sections A through G are complete. Advanced Divider and Advanced Container Elements were dropped as native Elementor duplicates.

@@ -10,6 +10,7 @@ namespace {
 	use NovaElements\Widgets\Marketing\ClientLogoGridWidget;
 	use NovaElements\Widgets\Marketing\CountdownTimerWidget;
 	use NovaElements\Widgets\Marketing\CounterWidget;
+	use NovaElements\Widgets\Marketing\HeroBannerWidget;
 	use NovaElements\Widgets\Marketing\PricingComparisonWidget;
 	use NovaElements\Widgets\Marketing\PricingTableWidget;
 	use NovaElements\Widgets\Marketing\ProgressBarWidget;
@@ -71,6 +72,18 @@ namespace {
 	$html = render( ClientLogoGridWidget::class, array( 'logos' => array( array( 'logo_name' => 'Harbor', 'logo_image' => array( 'url' => 'https://example.edu/logo.png' ), 'logo_link' => $link ), array( 'logo_name' => 'Text only' ), array( 'logo_image' => array( 'url' => 'https://example.edu/wp-content/plugins/elementor/assets/images/placeholder.png' ) ) ), 'logo_tone' => 'muted' ) );
 	check( str_contains( $html, 'alt="Harbor"' ) && str_contains( $html, '<span class="nova-mkt__label">Text only</span>' ) && 2 === substr_count( $html, '<li ' ), 'Logo Grid uses the name as alt text, falls back to text, and skips the Elementor placeholder.' );
 	check( str_contains( $html, 'nova-mkt--muted' ) && str_contains( $html, 'href="https://example.edu/apply"' ), 'Logo Grid applies the muted tone and links.' );
+
+	// Hero Banner.
+	$photo = array( 'url' => 'https://example.edu/campus.webp' );
+	$html = render( HeroBannerWidget::class, array( 'title' => $xss, 'heading_tag' => 'h1 onclick=x', 'eyebrow' => 'Admissions', 'primary_label' => 'Apply', 'primary_link' => $link, 'secondary_label' => 'Bad', 'secondary_link' => array( 'url' => 'javascript:alert(1)' ), 'highlights' => "A\n\nB\nC\nD\nE", 'hero_image' => $photo, 'style_preset' => 'creative' ) );
+	check( str_contains( $html, '<h1 class="nova-hero__title" id="nova-hero-a1b2c3d-title">&lt;script&gt;' ) && str_contains( $html, 'aria-labelledby="nova-hero-a1b2c3d-title"' ), 'Hero allowlists the tag, escapes the title and labels the section with it.' );
+	check( 1 === substr_count( $html, 'nova-hero__button ' ) && ! str_contains( $html, 'javascript:' ) && 4 === substr_count( $html, '<li>' ), 'Hero drops an unsafe button and keeps up to four highlights.' );
+	check( str_contains( $html, 'nova-hero--media-background' ) && str_contains( $html, 'alt="" loading="eager" fetchpriority="high"' ), 'The creative preset puts a decorative, eagerly loaded image behind the text.' );
+	$html = render( HeroBannerWidget::class, array( 'title' => 'Hi', 'hero_image' => $photo, 'image_alt' => 'Students on campus', 'image_mode' => 'side', 'style_preset' => 'gradient' ) );
+	check( str_contains( $html, 'nova-hero--media-side' ) && str_contains( $html, 'alt="Students on campus"' ), 'An explicit placement overrides the preset and the description becomes alt text.' );
+	$html = render( HeroBannerWidget::class, array( 'title' => 'Hi', 'hero_image' => array( 'url' => 'https://example.edu/wp-content/plugins/elementor/assets/images/placeholder.png' ) ) );
+	check( str_contains( $html, 'nova-hero--media-none' ) && ! str_contains( $html, '<img' ), 'The Elementor placeholder is not used as a hero image.' );
+	check( '' === render( HeroBannerWidget::class, array( 'eyebrow' => 'Only' ) ) && array( 'nova-elements-hero' ) === ( new HeroBannerWidget() )->get_style_depends() && array() === ( new HeroBannerWidget() )->get_script_depends(), 'An empty hero renders nothing and the hero loads only its own stylesheet.' );
 
 	// Asset declarations.
 	check( array( 'nova-elements-marketing' ) === ( new CounterWidget() )->get_script_depends() && array() === ( new CallToActionWidget() )->get_script_depends(), 'Only animated widgets declare the marketing script.' );
