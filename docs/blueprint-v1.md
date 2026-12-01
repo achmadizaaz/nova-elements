@@ -179,19 +179,51 @@ Issues fixed during verification:
 | Assets | A separate 7.7 KB stylesheet, `hero.css`, and no script. The hero is its own size container, so its grid sits on an inner element. Side images stack above the copy in narrow containers. |
 | Tests | Six render checks in `tests/marketing.php`. Verified at 1240 px and 390 px, in the presets suite, and in the editor. |
 
+## Done in STEP 6: Batch H, Education & Institutional (unreleased)
+
+The batch adds four widgets in the new **Education & Institutional** category:
+
+- `ne-announcement-box`
+- `ne-document-card`
+- `ne-achievement-showcase`
+- `ne-academic-program-card`
+
+The site owner confirmed the scope. The other six catalogue items are not built:
+
+- Partner Logo Showcase is covered by Client Logo Grid and Logo Carousel.
+- Admission CTA is covered by Call to Action and Hero Banner.
+- Lecturer Profile is covered by Team Member Card and Profile Card.
+- Campus News Grid is covered by Blog Grid.
+- Event Listing and Event Timeline read Nova University Core's `nuc_event` data, so they belong to Core's `nuc-events` widget.
+
+| Part | Design |
+| --- | --- |
+| Classes | `includes/Widgets/Institutional/`, based on `InstitutionalWidget`. `ViewWidget` now holds `in_editor()` and `editor_notice()`, which Navigation and Institutional share. |
+| Assets | One conditional stylesheet, `institutional.css` (17 KB), and no script. |
+| Announcement Box | A labelled `aside`. It is static content, so it has no alert role. It has four importance levels, each with its own color in every preset, and a machine-readable date. An optional "Hide after" time removes it from the site, and the editor shows why. Page caches must be purged after that time. |
+| Document Card | A Media Library file (`application/*`) or a safe external link. Type and size are read from the attachment. Library files download unless "open in browser" is set. The button text names the file, type, size, and whether a new tab opens. |
+| Achievement Showcase | A list of grades or ranks with title, issuer, year, and optional badge or icon. Badges are decorative. Item titles sit below the heading level and can link to the source. |
+| Academic Program Card | A manual card with degree, name, summary, a labelled `dl` of facts (faculty, duration, credits, mode, intake, accreditation), an image, and a button. Sites with Core can list program posts with `nuc-programs` instead. |
+| Tests | `tests/institutional.php` adds 18 render checks to `composer test`. The shared stubs gain attachment helpers. |
+
+Verified on the same stack, with a real PDF in the Media Library:
+
+| Check | Result |
+| --- | --- |
+| Integration | The presets suite passed with 677 assertions. Every other suite, template import, and the STEP 2 check passed. |
+| Frontend | 20 widgets showed no JS exceptions and no overflow at 1240 px or 390 px. The page loaded only the tokens and institutional CSS. The PDF showed "PDF · 15.8 KB" and a `download` link. |
+| Editor | All four widgets registered and all 20 rendered. A live change to the title and preset re-rendered. Setting a past "Hide after" time showed the editor notice. Picker thumbnails loaded as WebP. There were no exceptions. |
+
+Issue fixed during verification: the editorial Program Card copy touched its side image.
+
 ## Catalogue status
 
-73 of the 80 widgets in `AGENTS.md` section 4 are registered. Sections A through G are complete. Advanced Divider and Advanced Container Elements were dropped as native Elementor duplicates.
-
-| Section | Missing |
-| --- | --- |
-| H. Education & Institutional | All 10. Presentational items are generic: Achievement Showcase, Partner Logo Showcase, Admission CTA, Download / Document Card. Academic Program Card, Lecturer Profile, Campus News, Event Listing, Event Timeline, and Announcement Box need university content and belong with `nuc-*` in Core, or are covered by existing post widgets with Core's post types. |
+78 widgets are registered, including Hero Banner and a few that are not in the catalogue, such as Team and Advanced FAQ. Every catalogue section, A through H, is closed: each entry is either built or deliberately covered. Dropped as duplicates or Core-owned: Advanced Divider and Advanced Container Elements (native Elementor), and Partner Logo Showcase, Admission CTA, Lecturer Profile, Campus News Grid, Event Listing, and Event Timeline (existing widgets or Core).
 
 ## Next steps
 
 | Step | Scope | Reason |
 | --- | --- | --- |
-| STEP 6 | Batch H: generic institutional widgets only. The rest are agreed with Core. | |
 | STEP 7 | Security, performance, and compatibility audits; CHANGELOG; version 1.0.0 | |
 
 Each batch follows the existing pattern in `docs/widget-development-progress.md`:

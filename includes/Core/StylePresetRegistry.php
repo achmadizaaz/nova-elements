@@ -525,6 +525,34 @@ final class StylePresetRegistry {
 				__( 'Oversized headline at the foot of a full-bleed image.', 'nova-elements' ),
 				__( 'Light copy over a dark scrim fading into the image.', 'nova-elements' ),
 			),
+			'ne-announcement-box' => array(
+				__( 'Notice between a colored top rule and a fine base rule.', 'nova-elements' ),
+				__( 'Tinted notice on a colored rail.', 'nova-elements' ),
+				__( 'Soft gradient card with a filled icon.', 'nova-elements' ),
+				__( 'Bold notice under a heavy colored bar.', 'nova-elements' ),
+				__( 'Dark panel with a light label.', 'nova-elements' ),
+			),
+			'ne-document-card' => array(
+				__( 'File row between rules with a text link.', 'nova-elements' ),
+				__( 'Bordered card with a filled file icon.', 'nova-elements' ),
+				__( 'Soft gradient card with a pill button.', 'nova-elements' ),
+				__( 'Large outlined file icon and a solid button.', 'nova-elements' ),
+				__( 'Dark card with a light file icon.', 'nova-elements' ),
+			),
+			'ne-achievement-showcase' => array(
+				__( 'Ruled columns with serif grades.', 'nova-elements' ),
+				__( 'Bordered cards with an accent top and tinted icons.', 'nova-elements' ),
+				__( 'Centered cards with gradient medallions.', 'nova-elements' ),
+				__( 'Oversized grades under heavy rules.', 'nova-elements' ),
+				__( 'Dark panel with framed cards.', 'nova-elements' ),
+			),
+			'ne-academic-program-card' => array(
+				__( 'Open card with serif title and ruled facts.', 'nova-elements' ),
+				__( 'Bordered card with a tinted fact panel.', 'nova-elements' ),
+				__( 'Rounded card with a gradient degree badge.', 'nova-elements' ),
+				__( 'Heavy framed card with a solid badge.', 'nova-elements' ),
+				__( 'Dark card with light facts.', 'nova-elements' ),
+			),
 			default => array(),
 		};
 		$result = array();

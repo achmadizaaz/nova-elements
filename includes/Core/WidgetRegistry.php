@@ -57,6 +57,10 @@ use NovaElements\Widgets\Cards\HoverCardWidget;
 use NovaElements\Widgets\Buttons\AdvancedButtonWidget;
 use NovaElements\Widgets\Testimonials\TestimonialsWidget;
 use NovaElements\Widgets\Team\TeamWidget;
+use NovaElements\Widgets\Institutional\AnnouncementBoxWidget;
+use NovaElements\Widgets\Institutional\DocumentCardWidget;
+use NovaElements\Widgets\Institutional\AchievementShowcaseWidget;
+use NovaElements\Widgets\Institutional\AcademicProgramCardWidget;
 use NovaElements\Widgets\Navigation\BreadcrumbsWidget;
 use NovaElements\Widgets\Navigation\ContentTimelineWidget;
 use NovaElements\Widgets\Navigation\VerticalTimelineWidget;
@@ -620,6 +624,42 @@ final class WidgetRegistry {
 				'style'       => 'testimonials',
 				'woocommerce' => false,
 			),
+			'ne-announcement-box' => array(
+				'class'       => AnnouncementBoxWidget::class,
+				'title'       => __( 'Announcement Box', 'nova-elements' ),
+				'description' => __( 'Post a dated notice marked as information, important, urgent or good news, with an optional end date.', 'nova-elements' ),
+				'category'    => 'institutional',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-announcement-box' ) ),
+				'style'       => 'institutional',
+				'woocommerce' => false,
+			),
+			'ne-document-card' => array(
+				'class'       => DocumentCardWidget::class,
+				'title'       => __( 'Document Card', 'nova-elements' ),
+				'description' => __( 'Offer a downloadable file with its type and size read from the Media Library.', 'nova-elements' ),
+				'category'    => 'institutional',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-document-card' ) ),
+				'style'       => 'institutional',
+				'woocommerce' => false,
+			),
+			'ne-achievement-showcase' => array(
+				'class'       => AchievementShowcaseWidget::class,
+				'title'       => __( 'Achievement Showcase', 'nova-elements' ),
+				'description' => __( 'Show accreditations, rankings and awards with grades, issuers and years.', 'nova-elements' ),
+				'category'    => 'institutional',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-achievement-showcase' ) ),
+				'style'       => 'institutional',
+				'woocommerce' => false,
+			),
+			'ne-academic-program-card' => array(
+				'class'       => AcademicProgramCardWidget::class,
+				'title'       => __( 'Academic Program Card', 'nova-elements' ),
+				'description' => __( 'Describe one study program with its degree, faculty, duration, credits and intake.', 'nova-elements' ),
+				'category'    => 'institutional',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-academic-program-card' ) ),
+				'style'       => 'institutional',
+				'woocommerce' => false,
+			),
 			'ne-breadcrumbs' => array(
 				'class'       => BreadcrumbsWidget::class,
 				'title'       => __( 'Breadcrumbs', 'nova-elements' ),
@@ -812,6 +852,7 @@ final class WidgetRegistry {
 			'media' => __( 'Media & Gallery', 'nova-elements' ),
 			'marketing' => __( 'Business & Marketing', 'nova-elements' ),
 			'layout' => __( 'Layout & Navigation', 'nova-elements' ),
+			'institutional' => __( 'Education & Institutional', 'nova-elements' ),
 		);
 	}
 }

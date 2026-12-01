@@ -123,6 +123,28 @@ namespace {
 		);
 		return $types[ $type ] ?? null;
 	}
+	// Attachment 7 is a PDF in the media library; everything else is not an attachment.
+	function get_post_type( int $id ): string|false {
+		return 7 === $id ? 'attachment' : false;
+	}
+	function wp_get_attachment_url( int $id ): string|false {
+		return 7 === $id ? 'https://example.edu/wp-content/uploads/calendar.pdf' : false;
+	}
+	function get_attached_file( int $id ): string|false {
+		return 7 === $id ? __FILE__ . '.pdf' : false;
+	}
+	function get_the_title( int $id ): string {
+		return 7 === $id ? 'calendar' : '';
+	}
+	function size_format( int $bytes, int $decimals = 0 ): string {
+		return number_format( $bytes / 1024, $decimals ) . ' KB';
+	}
+	function wp_basename( string $path ): string {
+		return basename( $path );
+	}
+	function wp_parse_url( string $url, int $component = -1 ): mixed {
+		return parse_url( $url, $component );
+	}
 	function wp_get_nav_menu_object( int $id ): object|false {
 		return 5 === $id ? (object) array( 'term_id' => 5, 'name' => 'Main' ) : false;
 	}

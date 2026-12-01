@@ -35,13 +35,4 @@ abstract class NavigationWidget extends ViewWidget {
 			)
 		);
 	}
-
-	protected function in_editor(): bool {
-		return class_exists( '\Elementor\Plugin' ) && isset( \Elementor\Plugin::$instance->editor ) && \Elementor\Plugin::$instance->editor->is_edit_mode();
-	}
-
-	/** An editor-only hint for a widget that has nothing to show yet. */
-	protected function editor_notice( string $message ): ?array {
-		return $this->in_editor() && current_user_can( 'edit_posts' ) ? array( 'notice' => $message ) : null;
-	}
 }

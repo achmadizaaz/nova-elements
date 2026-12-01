@@ -1,0 +1,134 @@
+// Education & Institutional widgets. One conditional stylesheet for the batch, no script.
+
+.nova-inst {
+  --ne-inst-ink: var(--ne-text, #0f172a);
+  --ne-inst-muted: var(--ne-content-muted, #465469);
+  --ne-inst-accent: var(--ne-content-link, #3730a3);
+  --ne-inst-on-accent: var(--ne-filled-ink, #fff);
+  --ne-inst-line: var(--ne-border, #cbd5e1);
+  --ne-inst-fill: var(--ne-surface, #fff);
+  --ne-inst-inset: var(--ne-surface-muted, #f5f7fa);
+  --ne-inst-heading-font: var(--ne-font-heading, var(--ne-font-primary, inherit));
+  --ne-inst-radius: var(--ne-radius-md, 14px);
+  --ne-inst-pad: clamp(1rem, 4cqi, 1.75rem);
+  display: block;
+  min-inline-size: 0;
+  margin: 0;
+  container-type: inline-size;
+  contain-intrinsic-inline-size: 100vw;
+  color: var(--ne-inst-ink);
+  overflow-wrap: break-word;
+
+  *, *::before, *::after { box-sizing: border-box; }
+  p { margin: 0; }
+  a:focus-visible { outline: 2px solid var(--ne-inst-accent); outline-offset: 3px; }
+  .nova-inst__visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .nova-inst__surface { background: var(--ne-inst-fill); }
+  .nova-inst__body { display: grid; gap: .55rem; align-content: start; min-inline-size: 0; }
+  .nova-inst__heading { margin: 0 0 1.25rem; font-family: var(--ne-inst-heading-font); font-size: calc(var(--ne-type-scale, 1) * var(--ne-font-size-xl, 1.5rem)); line-height: var(--ne-line-height-tight, 1.15); }
+  .nova-inst__title { margin: 0; font-family: var(--ne-inst-heading-font); font-size: calc(var(--ne-type-scale, 1) * var(--ne-font-size-lg, 1.25rem)); line-height: 1.3; a { color: inherit; text-decoration: none; &:hover { color: var(--ne-inst-accent); text-decoration: underline; text-underline-offset: .2em; } } }
+  .nova-inst__description { color: var(--ne-inst-muted); line-height: var(--ne-line-height-body, 1.55); }
+  .nova-inst__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .75rem; color: var(--ne-inst-muted); font-size: var(--ne-font-size-sm, .875rem); }
+  .nova-inst__badge { display: inline-flex; align-items: center; justify-self: start; padding: .2rem .65rem; border-radius: var(--ne-radius-full, 999px); background: color-mix(in srgb, var(--ne-inst-accent) 13%, var(--ne-inst-fill)); color: var(--ne-inst-accent); font-size: .8125rem; font-weight: var(--ne-font-weight-semibold, 650); letter-spacing: .02em; }
+  .nova-inst__icon, .nova-inst__mark { display: inline-grid; flex: none; place-items: center; color: var(--ne-inst-accent); svg { inline-size: 1em; block-size: 1em; fill: currentColor; } }
+  .nova-inst__link { justify-self: start; color: var(--ne-inst-accent); font-weight: var(--ne-font-weight-semibold, 650); text-underline-offset: .2em; }
+  .nova-inst__button { display: inline-flex; align-items: center; justify-content: center; justify-self: start; gap: .4rem; min-block-size: 2.75rem; padding: .65rem 1.2rem; border-radius: 8px; background: var(--ne-inst-accent); color: var(--ne-inst-on-accent); font-weight: var(--ne-font-weight-semibold, 650); line-height: 1.2; text-decoration: none; white-space: nowrap; transition: filter var(--ne-transition-fast, 140ms); &:hover { filter: brightness(1.1); } }
+
+  &.nova-inst--editorial { --ne-inst-heading-font: var(--ne-font-heading, var(--ne-font-primary, Georgia, serif)); --ne-inst-radius: 0px; .nova-inst__title { font-weight: var(--ne-font-weight-normal, 400); } }
+  &.nova-inst--gradient { --ne-inst-radius: var(--ne-radius-lg, 20px); }
+  &.nova-inst--creative { --ne-inst-radius: var(--ne-radius-sm, 8px); .nova-inst__title { font-weight: var(--ne-font-weight-bold, 700); letter-spacing: -.015em; } }
+  &.nova-inst--dark {
+    --ne-inst-ink: #f8fafc;
+    --ne-inst-muted: #d0dbea;
+    --ne-inst-accent: #a5f3fc;
+    --ne-inst-on-accent: #0f172a;
+    --ne-inst-line: #475569;
+    --ne-inst-fill: var(--ne-secondary, #0f172a);
+    --ne-inst-inset: #26344c;
+  }
+}
+
+// ---------- Announcement Box ----------
+.nova-inst--announcement-box {
+  &.nova-inst--level-info { --ne-inst-level: var(--ne-primary, #4f46e5); }
+  &.nova-inst--level-important { --ne-inst-level: var(--ne-warning, #92400e); }
+  &.nova-inst--level-urgent { --ne-inst-level: var(--ne-danger, #b91c1c); }
+  &.nova-inst--level-success { --ne-inst-level: var(--ne-success, #15803d); }
+  &.nova-inst--dark { &.nova-inst--level-info { --ne-inst-level: #a5b4fc; } &.nova-inst--level-important { --ne-inst-level: #fcd34d; } &.nova-inst--level-urgent { --ne-inst-level: #fca5a5; } &.nova-inst--level-success { --ne-inst-level: #86efac; } }
+  --ne-inst-accent: var(--ne-inst-level);
+  .nova-inst__surface { display: flex; gap: 1rem; align-items: flex-start; padding: var(--ne-inst-pad); }
+  .nova-inst__icon { inline-size: 2.5rem; block-size: 2.5rem; border-radius: 50%; background: color-mix(in srgb, var(--ne-inst-level) 14%, var(--ne-inst-fill)); color: var(--ne-inst-level); font-size: 1.1rem; }
+  .nova-inst__badge { background: var(--ne-inst-level); color: #fff; text-transform: uppercase; font-size: .72rem; letter-spacing: var(--ne-tracking-wide, .075em); }
+  &.nova-inst--dark .nova-inst__badge { color: #0f172a; }
+  @container (max-width: 26rem) { .nova-inst__surface { flex-direction: column; } }
+
+  &.nova-inst--editorial .nova-inst__surface { padding-inline: 0; border-block: 3px solid var(--ne-inst-level); border-block-end-width: 1px; border-block-end-color: var(--ne-inst-line); background: none; .nova-inst__icon { background: none; inline-size: auto; } }
+  &.nova-inst--corporate .nova-inst__surface { border: 1px solid color-mix(in srgb, var(--ne-inst-level) 30%, var(--ne-inst-line)); border-inline-start: 6px solid var(--ne-inst-level); border-radius: 6px; background: color-mix(in srgb, var(--ne-inst-level) 6%, var(--ne-inst-fill)); }
+  &.nova-inst--gradient .nova-inst__surface { border-radius: var(--ne-inst-radius); background: linear-gradient(135deg, color-mix(in srgb, var(--ne-inst-level) 14%, var(--ne-inst-fill)), var(--ne-inst-fill)) var(--ne-inst-fill); box-shadow: var(--ne-shadow-md); .nova-inst__icon { background: var(--ne-inst-level); color: #fff; } }
+  &.nova-inst--creative {
+    .nova-inst__surface { flex-direction: column; gap: .75rem; padding: 0 0 var(--ne-inst-pad); border-block-start: 8px solid var(--ne-inst-level); background: none; }
+    .nova-inst__icon { display: none; }
+    .nova-inst__badge { border-radius: 0; font-size: .8rem; }
+    .nova-inst__title { font-size: calc(var(--ne-type-scale, 1) * clamp(1.5rem, 5cqi, 2.25rem)); line-height: 1.1; }
+  }
+  &.nova-inst--dark .nova-inst__surface { border: 1px solid var(--ne-inst-line); border-radius: var(--ne-inst-radius); }
+}
+
+// ---------- Document Card ----------
+.nova-inst--document-card {
+  .nova-inst__surface { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1.1rem; align-items: center; padding: var(--ne-inst-pad); }
+  .nova-inst__file { position: relative; display: grid; place-items: end center; inline-size: 3.25rem; block-size: 4rem; padding-block-end: .5rem; border: 2px solid var(--ne-inst-accent); border-radius: 4px 14px 4px 4px; color: var(--ne-inst-accent); font-size: .68rem; font-weight: var(--ne-font-weight-bold, 700); letter-spacing: .04em; }
+  .nova-inst__file::before { content: ""; position: absolute; inset-block-start: -2px; inset-inline-end: -2px; inline-size: .9rem; block-size: .9rem; border-inline-start: 2px solid var(--ne-inst-accent); border-block-end: 2px solid var(--ne-inst-accent); border-radius: 0 0 0 4px; background: var(--ne-inst-fill); }
+  .nova-inst__facts { font-weight: var(--ne-font-weight-semibold, 650); }
+  @container (max-width: 34rem) { .nova-inst__surface { grid-template-columns: auto minmax(0, 1fr); } .nova-inst__button { grid-column: 1 / -1; justify-self: stretch; } }
+
+  &.nova-inst--editorial .nova-inst__surface { padding-inline: 0; border-block: 1px solid var(--ne-inst-line); background: none; .nova-inst__button { padding-inline: 0; border-radius: 0; background: none; color: var(--ne-inst-accent); text-decoration: underline 1px; text-underline-offset: .3em; } }
+  &.nova-inst--corporate .nova-inst__surface { border: 1px solid var(--ne-inst-line); border-radius: 8px; box-shadow: var(--ne-shadow-sm); .nova-inst__file { border-color: transparent; background: var(--ne-inst-accent); color: var(--ne-inst-on-accent); &::before { border-color: var(--ne-inst-fill); background: color-mix(in srgb, var(--ne-inst-accent) 70%, #fff); } } }
+  &.nova-inst--gradient .nova-inst__surface { border-radius: var(--ne-inst-radius); background: linear-gradient(135deg, color-mix(in srgb, var(--ne-primary, #4f46e5) 10%, var(--ne-inst-fill)), color-mix(in srgb, var(--ne-accent, #06b6d4) 10%, var(--ne-inst-fill))) var(--ne-inst-inset); .nova-inst__button { border-radius: 999px; background: linear-gradient(90deg, var(--ne-primary, #4f46e5), var(--ne-accent, #06b6d4)) var(--ne-primary, #4f46e5); } }
+  &.nova-inst--creative .nova-inst__surface { padding: 0; background: none; .nova-inst__file { inline-size: 4.5rem; block-size: 5.5rem; border-width: 3px; border-color: var(--ne-inst-ink); color: var(--ne-inst-ink); font-size: .9rem; &::before { border-color: var(--ne-inst-ink); border-width: 3px; } } .nova-inst__button { border-radius: 0; background: var(--ne-inst-ink); color: var(--ne-inst-fill); } }
+  &.nova-inst--dark .nova-inst__surface { border: 1px solid var(--ne-inst-line); border-radius: var(--ne-inst-radius); }
+}
+
+// ---------- Achievement Showcase ----------
+.nova-inst--achievement-showcase {
+  .nova-inst__items { display: grid; grid-template-columns: repeat(var(--ne-inst-columns, var(--ne-inst-default-columns, 3)), minmax(0, 1fr)); gap: clamp(.75rem, 2.5cqi, 1.5rem); margin: 0; padding: 0; list-style: none; }
+  @container (max-width: 52rem) { .nova-inst__items { --ne-inst-default-columns: 2; } }
+  @container (max-width: 32rem) { .nova-inst__items { --ne-inst-default-columns: 1; } }
+  .nova-inst__item { display: grid; gap: .45rem; align-content: start; min-inline-size: 0; padding: var(--ne-inst-pad); }
+  .nova-inst__mark { inline-size: 3rem; block-size: 3rem; font-size: 1.5rem; img { inline-size: 100%; block-size: 100%; object-fit: contain; } }
+  .nova-inst__highlight { color: var(--ne-inst-accent); font-family: var(--ne-inst-heading-font); font-size: calc(var(--ne-type-scale, 1) * clamp(1.8rem, 6cqi, 2.6rem)); font-weight: var(--ne-font-weight-bold, 700); line-height: 1; }
+  .nova-inst__date { padding: .05rem .45rem; border-radius: 4px; background: var(--ne-inst-inset); color: var(--ne-inst-ink); font-weight: var(--ne-font-weight-semibold, 650); }
+
+  &.nova-inst--editorial { .nova-inst__items { gap: 0; } .nova-inst__item { padding-inline: 0 1.25rem; border-block-start: 1px solid var(--ne-inst-line); background: none; } .nova-inst__highlight { font-weight: var(--ne-font-weight-normal, 400); } .nova-inst__date { background: none; padding: 0; color: var(--ne-inst-muted); } }
+  &.nova-inst--corporate .nova-inst__item { border: 1px solid var(--ne-inst-line); border-block-start: 4px solid var(--ne-inst-accent); border-radius: 6px; .nova-inst__mark { border-radius: 8px; background: color-mix(in srgb, var(--ne-inst-accent) 12%, transparent); } }
+  &.nova-inst--gradient { .nova-inst__heading { text-align: center; } .nova-inst__item { justify-items: center; border-radius: var(--ne-inst-radius); text-align: center; box-shadow: var(--ne-shadow-md); } .nova-inst__mark { border-radius: 50%; background: linear-gradient(140deg, var(--ne-primary, #4f46e5), var(--ne-accent, #06b6d4)) var(--ne-primary, #4f46e5); color: #fff; } .nova-inst__meta { justify-content: center; } }
+  &.nova-inst--creative {
+    .nova-inst__item { padding-inline: 0; border-block-start: 6px solid var(--ne-inst-ink); background: none; }
+    .nova-inst__highlight { font-size: calc(var(--ne-type-scale, 1) * clamp(3rem, 12cqi, 5rem)); letter-spacing: var(--ne-tracking-tight, -.035em); }
+    .nova-inst__mark { display: none; }
+  }
+  &.nova-inst--dark { padding: var(--ne-inst-pad); border-radius: var(--ne-inst-radius); background: var(--ne-inst-fill); .nova-inst__item { border: 1px solid var(--ne-inst-line); border-radius: 10px; background: var(--ne-inst-inset); } }
+}
+
+// ---------- Academic Program Card ----------
+.nova-inst--academic-program-card {
+  .nova-inst__surface { display: grid; overflow: hidden; block-size: 100%; }
+  .nova-inst__media img { display: block; inline-size: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .nova-inst__body { gap: .7rem; padding: var(--ne-inst-pad); }
+  .nova-inst__title { font-size: calc(var(--ne-type-scale, 1) * clamp(1.3rem, 4cqi, 1.6rem)); }
+  .nova-inst__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem 1rem; margin: .3rem 0; padding-block: .85rem; border-block: 1px solid var(--ne-inst-line); }
+  .nova-inst__fact { min-inline-size: 0; }
+  dt { color: var(--ne-inst-muted); font-size: .75rem; letter-spacing: .03em; text-transform: uppercase; }
+  dd { margin: .1rem 0 0; font-weight: var(--ne-font-weight-semibold, 650); }
+  @container (min-width: 40rem) { &.has-image .nova-inst__surface { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); } .nova-inst__media img { block-size: 100%; aspect-ratio: auto; } .nova-inst__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  &.nova-inst--editorial { .nova-inst__surface { background: none; } .nova-inst__body { padding-inline: 0; } @container (min-width: 40rem) { &.has-image .nova-inst__body { padding-inline-start: 1.75rem; } } .nova-inst__badge { padding: 0; background: none; color: var(--ne-inst-muted); font-style: italic; } .nova-inst__button { padding-inline: 0; border-radius: 0; background: none; color: var(--ne-inst-accent); text-decoration: underline 1px; text-underline-offset: .3em; } }
+  &.nova-inst--corporate .nova-inst__surface { border: 1px solid var(--ne-inst-line); border-radius: 8px; box-shadow: var(--ne-shadow-sm); .nova-inst__badge { border-radius: 4px; } .nova-inst__facts { border: 0; padding: .85rem; border-radius: 6px; background: var(--ne-inst-inset); } }
+  &.nova-inst--gradient .nova-inst__surface { border-radius: var(--ne-inst-radius); box-shadow: var(--ne-shadow-md); .nova-inst__badge { background: linear-gradient(90deg, var(--ne-primary, #4f46e5), var(--ne-accent, #06b6d4)) var(--ne-primary, #4f46e5); color: #fff; } .nova-inst__button { border-radius: 999px; } }
+  &.nova-inst--creative .nova-inst__surface { border: 3px solid var(--ne-inst-ink); border-radius: 0; .nova-inst__badge { border-radius: 0; background: var(--ne-inst-ink); color: var(--ne-inst-fill); } .nova-inst__title { font-size: calc(var(--ne-type-scale, 1) * clamp(1.7rem, 6cqi, 2.4rem)); line-height: 1.05; } .nova-inst__button { border-radius: 0; background: var(--ne-inst-ink); color: var(--ne-inst-fill); } }
+  &.nova-inst--dark .nova-inst__surface { border: 1px solid var(--ne-inst-line); border-radius: var(--ne-inst-radius); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nova-inst * { transition: none !important; }
+}

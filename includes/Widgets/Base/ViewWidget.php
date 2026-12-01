@@ -57,6 +57,15 @@ abstract class ViewWidget extends BaseWidget {
 		);
 	}
 
+	protected function in_editor(): bool {
+		return class_exists( '\Elementor\Plugin' ) && isset( \Elementor\Plugin::$instance->editor ) && \Elementor\Plugin::$instance->editor->is_edit_mode();
+	}
+
+	/** An editor-only hint for a widget that has nothing to show; nothing on the site. */
+	protected function editor_notice( string $message ): ?array {
+		return $this->in_editor() && current_user_can( 'edit_posts' ) ? array( 'notice' => $message ) : null;
+	}
+
 	/** Splits a textarea into trimmed, non-empty lines. */
 	protected function lines( mixed $value, int $limit = 20 ): array {
 		$lines = preg_split( '/\R/u', $this->text_value( $value ) ) ?: array();
