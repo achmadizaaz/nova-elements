@@ -57,6 +57,14 @@ use NovaElements\Widgets\Cards\HoverCardWidget;
 use NovaElements\Widgets\Buttons\AdvancedButtonWidget;
 use NovaElements\Widgets\Testimonials\TestimonialsWidget;
 use NovaElements\Widgets\Team\TeamWidget;
+use NovaElements\Widgets\Navigation\BreadcrumbsWidget;
+use NovaElements\Widgets\Navigation\ContentTimelineWidget;
+use NovaElements\Widgets\Navigation\VerticalTimelineWidget;
+use NovaElements\Widgets\Navigation\StepsWidget;
+use NovaElements\Widgets\Navigation\NavigationMenuWidget;
+use NovaElements\Widgets\Navigation\SearchBoxWidget;
+use NovaElements\Widgets\Navigation\TableOfContentsWidget;
+use NovaElements\Widgets\Navigation\ContentSliderWidget;
 use NovaElements\Widgets\Marketing\CallToActionWidget;
 use NovaElements\Widgets\Marketing\PricingTableWidget;
 use NovaElements\Widgets\Marketing\PricingComparisonWidget;
@@ -611,6 +619,81 @@ final class WidgetRegistry {
 				'style'       => 'testimonials',
 				'woocommerce' => false,
 			),
+			'ne-breadcrumbs' => array(
+				'class'       => BreadcrumbsWidget::class,
+				'title'       => __( 'Breadcrumbs', 'nova-elements' ),
+				'description' => __( 'Show the path to the current page from WordPress context, with optional BreadcrumbList structured data.', 'nova-elements' ),
+				'category'    => 'layout',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-breadcrumbs' ) ),
+				'style'       => 'navigation',
+				'woocommerce' => false,
+			),
+			'ne-content-timeline' => array(
+				'class'       => ContentTimelineWidget::class,
+				'title'       => __( 'Content Timeline', 'nova-elements' ),
+				'description' => __( 'Lay out dated milestones on a horizontal rail that scrolls in narrow containers.', 'nova-elements' ),
+				'category'    => 'layout',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-content-timeline' ) ),
+				'style'       => 'navigation',
+				'woocommerce' => false,
+			),
+			'ne-vertical-timeline' => array(
+				'class'       => VerticalTimelineWidget::class,
+				'title'       => __( 'Vertical Timeline', 'nova-elements' ),
+				'description' => __( 'List dated events down a vertical rail, optionally alternating sides on wide screens.', 'nova-elements' ),
+				'category'    => 'layout',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-vertical-timeline' ) ),
+				'style'       => 'navigation',
+				'woocommerce' => false,
+			),
+			'ne-steps' => array(
+				'class'       => StepsWidget::class,
+				'title'       => __( 'Steps', 'nova-elements' ),
+				'description' => __( 'Number the steps of a process and mark progress with completed, current and upcoming states.', 'nova-elements' ),
+				'category'    => 'layout',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-steps' ) ),
+				'style'       => 'navigation',
+				'woocommerce' => false,
+			),
+			'ne-navigation-menu' => array(
+				'class'       => NavigationMenuWidget::class,
+				'title'       => __( 'Navigation Menu', 'nova-elements' ),
+				'description' => __( 'Render a WordPress menu with accessible dropdowns and a menu button on tablet or mobile.', 'nova-elements' ),
+				'category'    => 'layout',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-navigation-menu' ) ),
+				'style'       => 'navigation',
+				'script'      => 'navigation',
+				'woocommerce' => false,
+			),
+			'ne-search-box' => array(
+				'class'       => SearchBoxWidget::class,
+				'title'       => __( 'Search Box', 'nova-elements' ),
+				'description' => __( 'Add a labelled WordPress search form, optionally limited to one public content type.', 'nova-elements' ),
+				'category'    => 'layout',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-search-box' ) ),
+				'style'       => 'navigation',
+				'woocommerce' => false,
+			),
+			'ne-table-of-contents' => array(
+				'class'       => TableOfContentsWidget::class,
+				'title'       => __( 'Table of Contents', 'nova-elements' ),
+				'description' => __( 'Build a linked outline from the page headings and highlight the section in view.', 'nova-elements' ),
+				'category'    => 'layout',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-table-of-contents' ) ),
+				'style'       => 'navigation',
+				'script'      => 'navigation',
+				'woocommerce' => false,
+			),
+			'ne-content-slider' => array(
+				'class'       => ContentSliderWidget::class,
+				'title'       => __( 'Content Slider', 'nova-elements' ),
+				'description' => __( 'Present slides with text, images and buttons on a swipeable track with optional, pausable autoplay.', 'nova-elements' ),
+				'category'    => 'layout',
+				'presets'     => array_keys( StylePresetRegistry::for_widget( 'ne-content-slider' ) ),
+				'style'       => 'navigation',
+				'script'      => 'navigation',
+				'woocommerce' => false,
+			),
 			'ne-call-to-action' => array(
 				'class'       => CallToActionWidget::class,
 				'title'       => __( 'Call to Action', 'nova-elements' ),
@@ -718,6 +801,7 @@ final class WidgetRegistry {
 			'interactive' => __( 'Interactive Elements', 'nova-elements' ),
 			'media' => __( 'Media & Gallery', 'nova-elements' ),
 			'marketing' => __( 'Business & Marketing', 'nova-elements' ),
+			'layout' => __( 'Layout & Navigation', 'nova-elements' ),
 		);
 	}
 }

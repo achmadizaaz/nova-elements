@@ -13,6 +13,14 @@ namespace Elementor {
 			return null === $setting_key ? $this->settings : ( $this->settings[ $setting_key ] ?? null );
 		}
 
+		public function get_script_depends() {
+			return array();
+		}
+
+		public function get_style_depends() {
+			return array();
+		}
+
 		public function get_id(): string {
 			return 'a1b2c3d';
 		}
@@ -92,6 +100,34 @@ namespace {
 	}
 	function wp_get_attachment_image(): string {
 		return '';
+	}
+	function esc_attr_e( string $text ): void {
+		echo esc_attr( $text );
+	}
+	function home_url( string $path = '' ): string {
+		return 'https://example.edu' . $path;
+	}
+	function admin_url( string $path = '' ): string {
+		return 'https://example.edu/wp-admin/' . $path;
+	}
+	function get_search_query( bool $escaped = true ): string {
+		return $GLOBALS['nova_search'] ?? '';
+	}
+	function current_user_can(): bool {
+		return false;
+	}
+	function get_post_type_object( string $type ): ?object {
+		$types = array(
+			'post' => (object) array( 'name' => 'post', 'public' => true, 'exclude_from_search' => false, 'labels' => (object) array( 'name' => 'Posts' ) ),
+			'private_type' => (object) array( 'name' => 'private_type', 'public' => false, 'exclude_from_search' => true, 'labels' => (object) array( 'name' => 'Private' ) ),
+		);
+		return $types[ $type ] ?? null;
+	}
+	function wp_get_nav_menu_object( int $id ): object|false {
+		return 5 === $id ? (object) array( 'term_id' => 5, 'name' => 'Main' ) : false;
+	}
+	function wp_nav_menu( array $args ): string {
+		return $GLOBALS['nova_menu_html'] ?? '<ul id="' . $args['menu_id'] . '" class="' . $args['menu_class'] . '"><li class="menu-item menu-item-has-children"><a href="/about">About</a><ul class="sub-menu"><li class="menu-item"><a href="/history">History</a></li></ul></li></ul>';
 	}
 
 	function check( bool $passed, string $label ): void {

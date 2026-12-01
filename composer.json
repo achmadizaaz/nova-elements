@@ -15,7 +15,8 @@
     "test": [
       "@php tests/smoke.php",
       "@php tests/marketing.php",
-      "@php tests/typography.php"
+      "@php tests/typography.php",
+      "@php tests/navigation.php"
     ]
   }
 }

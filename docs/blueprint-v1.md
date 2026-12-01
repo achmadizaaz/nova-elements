@@ -123,20 +123,63 @@ Issues fixed during verification:
 - The marquee pause button covered the text.
 - The corporate quotation mark overlapped the quote on mobile.
 
+## Done in STEP 5: Batch G, Layout & Navigation (unreleased)
+
+The batch adds eight widgets in the new **Layout & Navigation** category:
+
+- `ne-breadcrumbs`
+- `ne-search-box`
+- `ne-navigation-menu`
+- `ne-content-timeline`
+- `ne-vertical-timeline`
+- `ne-steps`
+- `ne-table-of-contents`
+- `ne-content-slider`
+
+Advanced Divider and Advanced Container Elements were dropped as duplicates of Elementor's Divider and Container. The scope was confirmed with the site owner.
+
+Each widget has the five standard presets and a captured WebP thumbnail. The Table of Contents thumbnails come from a separate five-heading fixture.
+
+| Part | Design |
+| --- | --- |
+| Classes | `includes/Widgets/Navigation/`. `NavigationWidget` is the base. `SequenceWidget` serves both timelines and Steps with one ordered-list template. `Query/BreadcrumbTrail` builds the trail. `ViewWidget` gains an editor-only notice for widgets without content, such as a menu that has not been chosen. |
+| Assets | One conditional stylesheet, `navigation.css` (38 KB). One script, `navigation.js` (7 KB), loaded only by the menu, Table of Contents, and slider. Breadcrumbs, search, timelines, and Steps need no script. |
+| Layout | The menu, breadcrumbs, and search avoid size containment, because in a flex header row it would shrink them to nothing. The menu collapses at viewport breakpoints: 1024px and below, or 767px and below. Timelines, Steps, and the slider use container queries. |
+| Breadcrumbs | Built from the main query: page ancestors, the posts page and primary category path for posts, CPT archives, term ancestors, search, 404, and dates. The editor preview falls back to the edited post. BreadcrumbList microdata is opt-in, to avoid duplicating SEO plugins. |
+| Search Box | A plain GET form to the WordPress search. It always has a label, which is visually hidden by default. Only public, searchable post types can be passed. |
+| Navigation Menu | `wp_nav_menu()` output in a labelled `nav`. Without the script, every link stays visible and submenus open on hover and focus. The script adds the menu button, submenu disclosure buttons with translated labels, Escape handling, outside-click closing, and focus-out closing. |
+| Timelines and Steps | Ordered lists. Item titles sit one heading level below the widget heading. The horizontal timeline scrolls in a labelled, focusable region. Steps mark done, current (`aria-current="step"`), and upcoming items, and completed steps are announced. |
+| Table of Contents | The browser builds a nested list from the chosen heading levels in the Elementor document or the whole page. It adds unique slug IDs where headings have none and marks the section in view with `aria-current="location"`. It stays hidden when there are no headings, except in the editor, where it shows a hint. |
+| Content Slider | A native scroll-snap track that works by touch, trackpad, and keyboard without the script. The script adds previous and next buttons, slide buttons, and optional autoplay. Autoplay pauses on hover, focus, or interaction and has a pause button. `aria-live` is off while playing and polite while stopped. It handles RTL and reduced motion. |
+| Tests | `tests/navigation.php` adds 25 render checks to `composer test`. The shared stubs gain menu, search, and URL helpers. |
+
+Verified on the same stack:
+
+| Check | Result |
+| --- | --- |
+| Integration | The presets suite passed with 645 assertions. Every other suite, template import, and the STEP 2 check passed. |
+| Breadcrumbs | Correct trails for a post, a category, a search, a 404, and a child page. HTML in search terms is stripped. |
+| Frontend | A fixture held 40 widgets with a QA menu and a parent page. There were no JS exceptions and no page overflow at 1240 px or 390 px. Only the scroll regions overflow. |
+| Behavior | The submenu button toggled, Escape closed it and returned focus, and an outside click closed it. At 390 px the menu button opened and closed the panel. The TOC linked 30 headings to unique IDs. The slider buttons, slide buttons, and wrapping worked. Autoplay advanced, paused, and stayed paused, and it did not start under reduced motion. |
+| Editor | All eight widgets registered and all 40 rendered in the preview. Menus were enhanced and tables of contents were built. A live change re-rendered. Picker thumbnails loaded as WebP. There were no exceptions. |
+
+Issues fixed during verification:
+
+- The dark slider controls sat on the page surface in dark colors.
+- The eyebrow and scrim in the creative slider were too weak over photos.
+
 ## Catalogue status
 
-65 of the 80 widgets in `AGENTS.md` section 4 are registered. Sections A, B, C, D, E, and F are complete.
+73 of the 80 widgets in `AGENTS.md` section 4 are registered. Sections A through G are complete. Advanced Divider and Advanced Container Elements were dropped as native Elementor duplicates.
 
 | Section | Missing |
 | --- | --- |
-| G. Layout & Navigation | All 10. Advanced Divider, Search Box, and Advanced Container Elements largely duplicate native Elementor widgets and should be confirmed before building. |
 | H. Education & Institutional | All 10. Presentational items are generic: Achievement Showcase, Partner Logo Showcase, Admission CTA, Download / Document Card. Academic Program Card, Lecturer Profile, Campus News, Event Listing, Event Timeline, and Announcement Box need university content and belong with `nuc-*` in Core, or are covered by existing post widgets with Core's post types. |
 
 ## Next steps
 
 | Step | Scope | Reason |
 | --- | --- | --- |
-| STEP 5 | Batch G: confirm the list, then Breadcrumbs, Content and Vertical Timeline, Steps, Table of Contents, Content Slider, Navigation Menu | |
 | STEP 6 | Batch H: generic institutional widgets only. The rest are agreed with Core. | |
 | STEP 7 | Security, performance, and compatibility audits; CHANGELOG; version 1.0.0 | |
 

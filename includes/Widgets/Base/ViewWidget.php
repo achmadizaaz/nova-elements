@@ -22,6 +22,11 @@ abstract class ViewWidget extends BaseWidget {
 		if ( null === $view ) {
 			return;
 		}
+		// An editor-only hint from view() replaces the widget until it has content.
+		if ( isset( $view['notice'] ) ) {
+			echo '<p class="nova-widget-notice" style="padding:1rem;border:1px dashed currentColor;opacity:.75">' . esc_html( $view['notice'] ) . '</p>';
+			return;
+		}
 		$preset = $this->resolve_preset( $settings['style_preset'] ?? null );
 		$kind = substr( $this->get_name(), 3 );
 		require dirname( __DIR__, 3 ) . '/templates/widgets/' . $this->template() . '.php';
