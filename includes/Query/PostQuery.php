@@ -42,6 +42,12 @@ final class PostQuery {
 		if ( is_wp_error( $args ) ) {
 			return new QueryResult( array(), 1, 0, 0, $args );
 		}
+		// Post type and pagination stay as compiled because the result below depends on them;
+		// keys removed by a filter fall back to the compiled values. Results are still limited to public posts.
+		$filtered = apply_filters( 'nova_elements_query_args', $args, $settings, $context, $archive );
+		if ( is_array( $filtered ) ) {
+			$args = array_intersect_key( $args, array_flip( array( 'post_type', 'paged', 'no_found_rows' ) ) ) + $filtered + $args;
+		}
 		$query = new \WP_Query( $args );
 		$posts = array_values( array_filter(
 			$query->posts,

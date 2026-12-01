@@ -115,6 +115,8 @@ final class Dashboard {
 		$preset_count    = array_sum( array_map( static fn ( array $widget ): int => count( $widget['presets'] ), $available ) );
 		$presets         = DesignSystem::presets();
 		$default_preset  = Settings::default_preset();
+		$delete_data     = isset( Settings::sanitize_preferences( get_option( Settings::PREFERENCES, array() ) )['delete_data'] );
+		$elementor_pro   = Compatibility::elementor_pro_version();
 		$elementor_ready = Compatibility::elementor_ready();
 		$elementor_info  = $this->elementor_status();
 		$woo_active      = Compatibility::woocommerce_active();

@@ -12,6 +12,11 @@ final class Compatibility {
 			&& version_compare( ELEMENTOR_VERSION, self::MIN_ELEMENTOR, '>=' );
 	}
 
+	/** Elementor Pro is optional. Returns its version, or an empty string when inactive. */
+	public static function elementor_pro_version(): string {
+		return defined( 'ELEMENTOR_PRO_VERSION' ) ? (string) ELEMENTOR_PRO_VERSION : '';
+	}
+
 	public static function woocommerce_active(): bool {
 		return class_exists( 'WooCommerce', false );
 	}

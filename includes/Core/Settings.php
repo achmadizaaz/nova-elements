@@ -72,7 +72,16 @@ final class Settings {
 
 	public static function sanitize_preferences( mixed $input ): array {
 		$preset = is_array( $input ) ? ( $input['preset'] ?? null ) : null;
-		return array( 'preset' => is_string( $preset ) && isset( DesignSystem::presets()[ $preset ] ) ? $preset : DesignSystem::DEFAULT_PRESET );
+		$result = array( 'preset' => is_string( $preset ) && isset( DesignSystem::presets()[ $preset ] ) ? $preset : DesignSystem::DEFAULT_PRESET );
+		if ( is_array( $input ) && '1' === ( $input['delete_data'] ?? null ) ) {
+			$result['delete_data'] = '1';
+		}
+		return $result;
+	}
+
+	/** Options removed on uninstall when the site opted in. Content and Elementor documents are never touched. */
+	public static function options(): array {
+		return array( self::WIDGETS, self::PALETTE, self::GLOBAL_STYLE, self::PREFERENCES );
 	}
 
 	public function enabled_widgets(): array {

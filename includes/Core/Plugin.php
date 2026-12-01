@@ -7,6 +7,7 @@ use NovaElements\Admin\TemplateLibraryPage;
 use NovaElements\Controls\VisualStylePicker;
 use NovaElements\TemplateLibrary\TemplateImporter;
 use NovaElements\TemplateLibrary\TemplateRegistry;
+use NovaElements\Widgets\Base\BaseWidget;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -29,6 +30,16 @@ final class Plugin {
 		// Install public integration hooks early, independent of plugin load order.
 		add_action( 'elementor/elements/categories_registered', array( $widgets, 'register_category' ) );
 		add_action( 'elementor/widgets/register', array( $widgets, 'register_widgets' ) );
+		foreach ( array( 'before', 'after' ) as $position ) {
+			add_action(
+				'elementor/frontend/widget/' . $position . '_render',
+				static function ( $widget ) use ( $position ): void {
+					if ( $widget instanceof BaseWidget ) {
+						do_action( 'nova_elements_' . $position . '_widget_render', $widget, $widget->get_settings_for_display() );
+					}
+				}
+			);
+		}
 		add_action(
 			'elementor/controls/register',
 			static function ( \Elementor\Controls_Manager $controls ): void {

@@ -7,8 +7,8 @@ namespace Elementor {
 	class Widget_Base {
 		public array $settings = array();
 
-		public function get_settings_for_display(): array {
-			return $this->settings;
+		public function get_settings_for_display( $setting_key = null ) {
+			return null === $setting_key ? $this->settings : ( $this->settings[ $setting_key ] ?? null );
 		}
 	}
 }
@@ -44,6 +44,10 @@ namespace {
 		return 'elementor/loaded' === $hook ? (int) $GLOBALS['elementor_loaded'] : 0;
 	}
 
+	function apply_filters( string $hook, mixed $value, mixed ...$args ): mixed {
+		return isset( $GLOBALS['filters'][ $hook ] ) ? $GLOBALS['filters'][ $hook ]( $value, ...$args ) : $value;
+	}
+
 	function get_option( string $key, mixed $default ): mixed {
 		return $GLOBALS['options'][ $key ] ?? $default;
 	}
@@ -75,6 +79,11 @@ namespace {
 	check( array( $id => '0' ) === $options[ Settings::WIDGETS ] && ! isset( $manager->active_widgets()[ $id ] ), 'An allowlisted disabled widget is inactive and unknown IDs are discarded.' );
 	check( array( 'primary' => '#abc' ) === $settings->sanitize_palette( array( 'primary' => '#abc', 'accent' => '#fff;display:none', 'text' => array(), 'other' => '#fff' ) ), 'Palette rejects CSS injection and unknown or malformed values.' );
 	check( array( 'preset' => 'editorial' ) === Settings::sanitize_preferences( array( 'preset' => array() ) ), 'Malformed preferences fall back to Editorial.' );
+	check( ! isset( Settings::sanitize_preferences( array( 'delete_data' => 'yes' ) )['delete_data'] ) && '1' === Settings::sanitize_preferences( array( 'delete_data' => '1' ) )['delete_data'], 'Uninstall cleanup is off unless explicitly enabled.' );
+	$uninstall = file_get_contents( dirname( __DIR__ ) . '/uninstall.php' );
+	foreach ( Settings::options() as $option ) {
+		check( str_contains( $uninstall, "'$option'" ), "Uninstall cleanup covers $option." );
+	}
 	$global = Settings::sanitize_global_style(
 		array( 'theme' => 'dark', 'radius' => array(), 'heading_font' => 'serif', 'duration' => 'slow', 'motion' => 'reduce', 'unknown' => 'value', 'scale' => 'url(evil)' )
 	);
@@ -110,6 +119,14 @@ namespace {
 	$render->invoke( $widget );
 	$html = ob_get_clean();
 	check( str_contains( $html, 'nova-heading--creative' ) && str_contains( $html, '<h3 ' ) && ! str_contains( $html, 'nova-heading__subtitle' ), 'An explicit preset overrides site defaults and empty subtitles are omitted.' );
+	$filters = array( 'nova_elements_widget_settings' => static fn ( array $value ): array => array( 'title' => '<b>Filtered</b>' ) + $value );
+	ob_start();
+	$render->invoke( $widget );
+	$html = ob_get_clean();
+	check( str_contains( $html, '&lt;b&gt;Filtered' ), 'The widget settings filter applies before rendering and its output is still escaped.' );
+	$filters = array( 'nova_elements_widget_settings' => static fn (): string => 'broken' );
+	check( 'Hello' === $widget->get_settings_for_display()['title'] && 'h3' === $widget->get_settings_for_display( 'heading_tag' ), 'A malformed settings filter result falls back and single keys bypass the filter.' );
+	$filters = array();
 
 	$library = new TemplateRegistry( dirname( __DIR__ ) . '/library', $registry );
 	check( count( $library->all() ) >= 3, 'The three reference templates are discoverable.' );

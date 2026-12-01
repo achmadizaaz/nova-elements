@@ -19,6 +19,19 @@ abstract class BaseWidget extends Widget_Base {
 		return array( 'nova-elements' );
 	}
 
+	/**
+	 * Lets extensions adjust a widget's settings before PHP rendering.
+	 * Live editor previews of widgets with content_template() do not run this filter.
+	 */
+	public function get_settings_for_display( $setting_key = null ) {
+		$settings = parent::get_settings_for_display( $setting_key );
+		if ( null !== $setting_key || ! is_array( $settings ) ) {
+			return $settings;
+		}
+		$filtered = apply_filters( 'nova_elements_widget_settings', $settings, $this );
+		return is_array( $filtered ) ? $filtered : $settings;
+	}
+
 	protected function resolve_preset( mixed $value ): string {
 		return StylePresetRegistry::resolve( $this->get_name(), $value );
 	}

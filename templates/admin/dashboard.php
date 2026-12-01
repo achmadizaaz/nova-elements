@@ -66,7 +66,13 @@ defined( 'ABSPATH' ) || exit;
 							<option value="<?php echo esc_attr( $id ); ?>" <?php selected( $default_preset, $id ); ?>><?php echo esc_html( $label ); ?></option>
 						<?php endforeach; ?>
 					</select>
-					<p id="nova-default-preset-help"><?php esc_html_e( 'Applies to existing and new widgets set to Site default. Nova Elements keeps these settings if you delete the plugin.', 'nova-elements' ); ?></p>
+					<p id="nova-default-preset-help"><?php esc_html_e( 'Applies to existing and new widgets set to Site default.', 'nova-elements' ); ?></p>
+					<h2><?php esc_html_e( 'Uninstall', 'nova-elements' ); ?></h2>
+					<p>
+						<input type="checkbox" id="nova-delete-data" name="<?php echo esc_attr( Settings::PREFERENCES . '[delete_data]' ); ?>" value="1" aria-describedby="nova-delete-data-help" <?php checked( $delete_data ); ?>>
+						<label for="nova-delete-data"><?php esc_html_e( 'Delete plugin data on uninstall', 'nova-elements' ); ?></label>
+					</p>
+					<p id="nova-delete-data-help"><?php esc_html_e( 'When enabled, deleting Nova Elements removes its widget, style and preference settings. Pages, posts and Elementor content are never removed. Leave this off to keep settings for a reinstall.', 'nova-elements' ); ?></p>
 					<?php submit_button(); ?>
 				</form>
 			</section>
@@ -74,6 +80,8 @@ defined( 'ABSPATH' ) || exit;
 			<section class="nova-admin__panel nova-admin__settings">
 				<h2><?php esc_html_e( 'Elementor', 'nova-elements' ); ?></h2>
 				<p><?php echo esc_html( $elementor_info ); ?></p>
+				<h2><?php esc_html_e( 'Elementor Pro', 'nova-elements' ); ?></h2>
+				<p><?php echo '' !== $elementor_pro ? esc_html( sprintf( /* translators: %s: Elementor Pro version. */ __( 'Elementor Pro %s is active. Its Custom CSS, Motion Effects and Dynamic Tags work with Nova widgets.', 'nova-elements' ), $elementor_pro ) ) : esc_html__( 'Elementor Pro is inactive. It is optional.', 'nova-elements' ); ?></p>
 				<h2><?php esc_html_e( 'WooCommerce', 'nova-elements' ); ?></h2>
 				<p><?php echo $woo_active ? esc_html__( 'WooCommerce is active. This Nova Elements release contains no commerce widgets.', 'nova-elements' ) : esc_html__( 'WooCommerce is inactive. It is optional for this release.', 'nova-elements' ); ?></p>
 			</section>
@@ -85,6 +93,7 @@ defined( 'ABSPATH' ) || exit;
 					<dt><?php esc_html_e( 'WordPress', 'nova-elements' ); ?></dt><dd><?php echo esc_html( get_bloginfo( 'version' ) ); ?></dd>
 					<dt><?php esc_html_e( 'PHP', 'nova-elements' ); ?></dt><dd><?php echo esc_html( PHP_VERSION ); ?></dd>
 					<dt><?php esc_html_e( 'Elementor', 'nova-elements' ); ?></dt><dd><?php echo esc_html( $elementor_info ); ?></dd>
+					<dt><?php esc_html_e( 'Elementor Pro', 'nova-elements' ); ?></dt><dd><?php echo '' !== $elementor_pro ? esc_html( $elementor_pro ) : esc_html__( 'Inactive', 'nova-elements' ); ?></dd>
 				</dl>
 			</section>
 		<?php endif; ?>
