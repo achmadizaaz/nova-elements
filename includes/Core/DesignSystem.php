@@ -103,7 +103,23 @@ final class DesignSystem {
 				}
 			}
 		}
+		// Opt-in theme bridge: Nova University tokens sit above the profile and Elementor colors, below custom colors.
+		$bridged = 'nova' === ( $settings['theme_tokens'] ?? '' );
+		if ( $bridged ) {
+			foreach ( self::palette() as $role => list( , $default ) ) {
+				if ( ! isset( $palette[ $role ] ) ) {
+					$colors[ $role ] = 'var(--nova-color-' . $role . ',' . ( $colors[ $role ] ?? $default ) . ')';
+				}
+			}
+		}
 		$values = $colors;
+		if ( $bridged && ! isset( $palette['primary'] ) ) {
+			$values += array(
+				'filled-surface' => 'var(--ne-primary)',
+				'filled-ink'     => 'var(--nova-color-on-primary,' . self::filled_ink( $theme['colors']['primary'] ?? self::palette()['primary'][1] ) . ')',
+				'filled-hover'   => 'var(--nova-color-primary-hover,color-mix(in srgb,var(--ne-primary) 87%,#000))',
+			);
+		}
 		if ( isset( $colors['text-muted'] ) ) {
 			$values['content-muted'] = 'var(--ne-text-muted)';
 		}

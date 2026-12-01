@@ -84,6 +84,9 @@ namespace {
 	check( array() === DesignSystem::declarations( array(), array() ), 'An unchanged installation emits no new inline overrides.' );
 	$inherited = DesignSystem::declarations( array( 'elementor_colors' => 'inherit', 'elementor_fonts' => 'inherit' ), array( 'accent' => '#123456' ) );
 	check( str_starts_with( $inherited['primary'], 'var(--e-global-color-primary,' ) && '#123456' === $inherited['accent'] && str_starts_with( $inherited['font-body'], 'var(--e-global-typography-text-font-family,' ), 'Elementor inheritance respects existing Nova palette overrides.' );
+	check( 'nova' === Settings::sanitize_global_style( array( 'theme_tokens' => 'nova' ) )['theme_tokens'] && ! isset( Settings::sanitize_global_style( array( 'theme_tokens' => 'evil' ) )['theme_tokens'] ), 'The theme token bridge is an allowlisted opt-in.' );
+	$bridged = DesignSystem::declarations( array( 'theme' => 'corporate', 'theme_tokens' => 'nova' ), array( 'accent' => '#123456' ) );
+	check( 'var(--nova-color-primary,#2447a5)' === $bridged['primary'] && '#123456' === $bridged['accent'] && 'var(--nova-color-on-primary,#fff)' === $bridged['filled-ink'], 'The theme bridge maps Nova University tokens below custom colors with profile fallbacks.' );
 	foreach ( $registry->all() as $widget_id => $definition ) {
 		check( $definition['presets'] === array_keys( StylePresetRegistry::for_widget( $widget_id ) ), "$widget_id retains the existing five layout keys." );
 	}

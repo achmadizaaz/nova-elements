@@ -55,6 +55,10 @@ $panel_titles = array(
 				<input type="checkbox" name="<?php echo esc_attr( Settings::GLOBAL_STYLE . '[elementor_colors]' ); ?>" value="inherit" <?php checked( $global_style['elementor_colors'] ?? '', 'inherit' ); ?>>
 				<?php esc_html_e( 'Use Elementor Global Colors for roles without a theme color or custom override', 'nova-elements' ); ?>
 			</label>
+			<label class="nova-admin__inherit">
+				<input type="checkbox" name="<?php echo esc_attr( Settings::GLOBAL_STYLE . '[theme_tokens]' ); ?>" value="nova" <?php checked( $global_style['theme_tokens'] ?? '', 'nova' ); ?>>
+				<?php esc_html_e( 'Use Nova University theme colors when that theme is active. Custom colors above still take priority.', 'nova-elements' ); ?>
+			</label>
 		</fieldset>
 
 		<div class="nova-admin__design-fields">

@@ -26,6 +26,7 @@ final class Settings {
 		$allowed = array(
 			'theme' => array_keys( DesignSystem::themes() ),
 			'elementor_colors' => array( 'inherit' ),
+			'theme_tokens' => array( 'nova' ),
 		);
 		foreach ( DesignSystem::fields() as $panel ) {
 			foreach ( $panel as $key => $field ) {
